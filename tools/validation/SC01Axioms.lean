@@ -16,6 +16,9 @@ import SC06TransmissionExamples
 import SC07FairBitFidelity
 import SC07ExactDistortion
 import SC07FidelityChecks
+import SC08PrefixError
+import SC08EndpointRates
+import SC08CapacityBoundary
 import Lean.Util.CollectAxioms
 
 #print axioms LeanInfoTheory.Shannon.exists_isBinaryPrefixCode_length_eq_ceil
@@ -127,6 +130,10 @@ import Lean.Util.CollectAxioms
 #print axioms ShannonCaseStudy.Checks.FairBitFidelity.constantFalse_distortion_information
 #print axioms LeanInfoTheory.Shannon.mutualInfo_channelJoint_binarySymmetricChannel_uniformOfFintype
 #print axioms LeanInfoTheory.Shannon.channelCapacity_binarySymmetricChannel_bits
+#print axioms ShannonCaseStudy.Theorem11.exists_prefix_codes_le
+#print axioms ShannonCaseStudy.Theorem11.exists_prefix_code_families
+#print axioms ShannonCaseStudy.Theorem11.exists_codes_tendsto_symbol_error_of_eq
+#print axioms ShannonCaseStudy.Theorem11.exists_codes_tendsto_symbol_error_of_le
 
 open Lean Elab Command
 
@@ -248,7 +255,11 @@ run_cmd do
       `ShannonCaseStudy.Checks.FairBitFidelity.complement_of_distortion_one,
       `ShannonCaseStudy.Checks.FairBitFidelity.constantFalse_distortion_information,
       `LeanInfoTheory.Shannon.mutualInfo_channelJoint_binarySymmetricChannel_uniformOfFintype,
-      `LeanInfoTheory.Shannon.channelCapacity_binarySymmetricChannel_bits] do
+      `LeanInfoTheory.Shannon.channelCapacity_binarySymmetricChannel_bits,
+      `ShannonCaseStudy.Theorem11.exists_prefix_codes_le,
+      `ShannonCaseStudy.Theorem11.exists_prefix_code_families,
+      `ShannonCaseStudy.Theorem11.exists_codes_tendsto_symbol_error_of_eq,
+      `ShannonCaseStudy.Theorem11.exists_codes_tendsto_symbol_error_of_le] do
     auditDecl "named" name
   let env ← getEnv
   for modName in #[`ShannonCaseStudy, `SC01PrefixConsumer, `SC01ChannelConsumer,
@@ -256,7 +267,8 @@ run_cmd do
       `SC04CoverCount, `SC04TypicalSequences, `SC04CoverExamples,
       `SC05Figure12aChannel, `SC05Figure12aCapacity, `SC05Figure12aChecks,
       `SC06SourceTransmission, `SC06TransmissionExamples, `SC07FairBitFidelity,
-      `SC07ExactDistortion, `SC07FidelityChecks] do
+      `SC07ExactDistortion, `SC07FidelityChecks,
+      `SC08PrefixError, `SC08EndpointRates, `SC08CapacityBoundary] do
     let some idx := env.getModuleIdx? modName
       | throwError "missing project module {modName}"
     let imp := env.header.modules[idx]!

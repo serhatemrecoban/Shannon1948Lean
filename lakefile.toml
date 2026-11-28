@@ -1,5 +1,5 @@
 name = "shannon_case_study"
-defaultTargets = ["ShannonCaseStudy", "SC01PrefixConsumer", "SC01ChannelConsumer", "SC02Equivocation", "SC02EquivocationExample", "SC03PrefixEstimate", "SC03PrefixExamples", "SC04CoverCount", "SC04TypicalSequences", "SC04CoverExamples", "SC05Figure12aChannel", "SC05Figure12aCapacity", "SC05Figure12aChecks", "SC06SourceTransmission", "SC06TransmissionExamples", "SC07FairBitFidelity", "SC07ExactDistortion", "SC07FidelityChecks"]
+defaultTargets = ["ShannonCaseStudy", "SC01PrefixConsumer", "SC01ChannelConsumer", "SC02Equivocation", "SC02EquivocationExample", "SC03PrefixEstimate", "SC03PrefixExamples", "SC04CoverCount", "SC04TypicalSequences", "SC04CoverExamples", "SC05Figure12aChannel", "SC05Figure12aCapacity", "SC05Figure12aChecks", "SC06SourceTransmission", "SC06TransmissionExamples", "SC07FairBitFidelity", "SC07ExactDistortion", "SC07FidelityChecks", "SC08PrefixError", "SC08EndpointRates", "SC08CapacityBoundary"]
 fixedToolchain = true
 enableArtifactCache = false
 
@@ -69,3 +69,12 @@ name = "SC07ExactDistortion"
 [[lean_lib]]
 name = "SC07FidelityChecks"
 srcDir = "checks"
+
+[[lean_lib]]
+name = "SC08PrefixError"
+
+[[lean_lib]]
+name = "SC08EndpointRates"
+
+[[lean_lib]]
+name = "SC08CapacityBoundary"
