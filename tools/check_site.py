@@ -10,7 +10,7 @@ from urllib.parse import unquote, urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 PROJECT = "/serhatemrecoban/Shannon1948Lean/"
-REVISION = "e04b9d00f8ff412351834c7e62178c1a269fce28"
+REVISION = "f982a8ec49526551bb9ae4bb69ca420ef724174d"
 ENTRY_POINTS = (
     "index.html", "results.html", "discussion.html", "reproduce.html",
     "api/index.html", "blueprint/index.html", "blueprint/guide.html",

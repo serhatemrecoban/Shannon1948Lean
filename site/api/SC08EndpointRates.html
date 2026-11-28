@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Imports, public declarations and Lean source for the SC08EndpointRates module.">
+<meta name="theme-color" content="#155799"><link rel="canonical" href="https://serhatemrecoban.github.io/Shannon1948Lean/api/SC08EndpointRates.html">
+<title>SC08EndpointRates · Shannon 1948 Lean API</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="api.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><p class="project-name"><a href="../index.html">A Mathematical Theory of Communication</a></p>
+<p class="project-tagline">Selected results from Shannon’s 1948 paper, formalized in Lean with LeanInfoTheory v0.3.0.</p>
+<nav class="nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../blueprint/index.html">Blueprint</a><a href="index.html" aria-current="location">Lean API</a><a href="../discussion.html">Discussion</a><a href="../reproduce.html">Reproduce &amp; cite</a><a class="repo-link" href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">GitHub</a><a class="paper-link" href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Paper</a><a href="https://serhatemrecoban.github.io/LeanInfoTheory/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">LeanInfoTheory</a></nav></div></header>
+<main class="wrap api-page" id="main"><div class="page-intro"><p class="eyebrow">Module reference</p><h1><code>SC08EndpointRates</code></h1>
+<p class="lead">1 public declaration.</p><pre><code>import SC08EndpointRates</code></pre>
+<p><a href="index.html">API index</a> · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC08EndpointRates.lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Module source</a> · <a href="../results.html#transmission">Reliable transmission over a noisy channel · Theorem 11</a></p></div><nav class="api-module-contents" aria-label="Module declarations"><details><summary>Declarations in this module</summary><ul><li><a href="#ShannonCaseStudy.Theorem11.exists_prefix_code_families"><code>Theorem11.exists_prefix_code_families</code></a></li></ul></details></nav><article class="api-declaration" id="ShannonCaseStudy.Theorem11.exists_prefix_code_families"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/SC08EndpointRates.lean#L19" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 19</a></p><h2><a href="#ShannonCaseStudy.Theorem11.exists_prefix_code_families"><code>ShannonCaseStudy.Theorem11.exists_prefix_code_families</code></a></h2><pre class="api-docstring">For a protected fraction strictly between zero and one, the prefix
+compressor and full-length channel code share a positive budget. Their source
+error and maximal channel error both vanish along all natural block lengths.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>∀ {S : Type u} {X : Type v} {Y : Type w} [inst : Fintype S] [inst_1 : Fintype X] [inst_2 : Nonempty X]
+  [inst_3 : Fintype Y] (p : PMF S) (W : X → PMF Y) (ρ : ℝ),
+  0 &lt; ρ →
+    ρ &lt; 1 →
+      0 &lt; LeanInfoTheory.Shannon.entropy p →
+        LeanInfoTheory.Shannon.entropy p = LeanInfoTheory.Shannon.channelCapacity W →
+          ∃ K,
+            ∃ (hK : ∀ (n : ℕ), 1 ≤ K n),
+              ∃ a b,
+                Filter.Tendsto
+                    (fun n =&gt; LeanInfoTheory.Shannon.SourceCode.errorProbability (a n) (p.iid ⌊ρ * ↑n⌋₊))
+                    Filter.atTop (nhds 0) ∧
+                  Filter.Tendsto (fun n =&gt; (b n).maximalErrorProbability W (hK n)) Filter.atTop (nhds 0)</code></pre></article>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><p>Shannon 1948 Lean API · LeanInfoTheory v0.3.0 · Lean 4.33.1</p><div class="footer-links"><a href="index.html">API index</a><a href="../reproduce.html">Reproduce &amp; cite</a><a href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Repository</a></div></div></footer>
+</body></html>

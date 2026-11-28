@@ -20,6 +20,9 @@ import SC06TransmissionExamples
 import SC07FairBitFidelity
 import SC07ExactDistortion
 import SC07FidelityChecks
+import SC08PrefixError
+import SC08EndpointRates
+import SC08CapacityBoundary
 
 set_option maxHeartbeats 0
 set_option pp.maxSteps 1000000

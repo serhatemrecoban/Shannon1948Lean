@@ -10,7 +10,7 @@ from entries import ENTRIES, GROUPS, UPSTREAM
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "site/blueprint"
 REPO = "https://github.com/serhatemrecoban/Shannon1948Lean"
-REV = "e04b9d00f8ff412351834c7e62178c1a269fce28"
+REV = "f982a8ec49526551bb9ae4bb69ca420ef724174d"
 PAGES = "https://serhatemrecoban.github.io/Shannon1948Lean"
 PAPER = "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"
 LIB = "https://serhatemrecoban.github.io/LeanInfoTheory/"

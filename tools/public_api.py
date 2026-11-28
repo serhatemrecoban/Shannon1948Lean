@@ -20,7 +20,7 @@ API = ROOT / "site" / "api"
 REPO = "https://github.com/serhatemrecoban/Shannon1948Lean"
 SITE = "https://serhatemrecoban.github.io/Shannon1948Lean"
 PAPER = "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"
-SOURCE = "e04b9d00f8ff412351834c7e62178c1a269fce28"
+SOURCE = "f982a8ec49526551bb9ae4bb69ca420ef724174d"
 DEPENDENCY_FILES = ["lakefile.toml", "lake-manifest.json", "lean-toolchain"]
 
 # Each heading connects a group of Lean modules to its mathematical statement.
@@ -36,7 +36,8 @@ MODULE_GROUPS = [
     ("Channel capacity · Figure 12a", "capacity",
      ["SC05Figure12aChannel", "SC05Figure12aCapacity", "SC05Figure12aChecks"]),
     ("Reliable transmission over a noisy channel · Theorem 11", "transmission",
-     ["SC06SourceTransmission", "SC06TransmissionExamples"]),
+     ["SC06SourceTransmission", "SC06TransmissionExamples", "SC08PrefixError",
+      "SC08EndpointRates", "SC08CapacityBoundary"]),
     ("Fair-bit fidelity at fixed distortion", "fidelity",
      ["SC07FairBitFidelity", "SC07ExactDistortion", "SC07FidelityChecks"]),
 ]

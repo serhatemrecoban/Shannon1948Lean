@@ -10,7 +10,7 @@ Selected results from Claude E. Shannon’s 1948 paper, formalized in Lean 4 by 
 | §9 · Second proof of Theorem 9 | For an arbitrary finite block law of length *n* > 0, a binary prefix code realizes the rounded lengths on the support. Its overhead above entropy per symbol is at least zero and strictly less than 1/*n* bits per symbol. The attained optimum obeys the same bounds. [Lean source](SC03PrefixEstimate.lean) |
 | §7 · Theorems 3–4 | For finite iid symbols, typical words carry nearly all probability and the logarithm of the smallest count covering a fixed mass, divided by block length, tends to entropy. At each finite length, sorting words by probability attains the minimum. [Typicality](SC04TypicalSequences.lean) · [Finite ordering](SC04CoverCount.lean) |
 | §16 · Figure 12a | The four-input channel has capacity one bit per use. Uniform input and an equal mixture of the first and third inputs both attain it. [Lean source](SC05Figure12aCapacity.lean) |
-| §13 · Theorem 11 | With one use of a finite memoryless channel per iid source symbol and entropy strictly below capacity, one code family drives both block error and the expected fraction of symbol errors to zero. Vanishing block error requires entropy at most capacity. [Direct result](SC06SourceTransmission.lean) · [Converse and examples](checks/SC06TransmissionExamples.lean) |
+| §13 · Theorem 11 | With one use of a finite memoryless channel per iid source symbol, the expected fraction of wrong symbols can tend to zero whenever entropy is at most capacity. Strictly below capacity one family also achieves vanishing whole-block error. [Equality and H ≤ C](SC08CapacityBoundary.lean) · [Strict-rate theorem](SC06SourceTransmission.lean) · [Converse and examples](checks/SC06TransmissionExamples.lean) |
 | Corrected §§27–28 · Fidelity | For a fair source bit, the minimum mutual information at exact mismatch probability *d* is 1 − *h*₂(*d*) bits per symbol. The binary symmetric channel with crossover probability *d* attains it for every *d* from zero to one. [Lean source](SC07ExactDistortion.lean) |
 
 Historical source and channel models can have memory. The [results index](https://serhatemrecoban.github.io/Shannon1948Lean/results.html) gives the assumptions and units for each selection. The fidelity result evaluates Shannon’s minimum for one symbol. His operational fidelity theorem and continuous Gaussian results lie outside this selection.
@@ -27,10 +27,10 @@ lake --wfail build
 lake --wfail lean tools/validation/SC01Axioms.lean -- -DwarningAsError=true
 ```
 
-The default build compiles all 18 modules, including the worked examples in [checks](checks). The axiom audit examines every project-owned constant in those modules. To exercise the public statements from a separate file, run one of the twelve [standalone examples](examples).
+The default build compiles all project modules, including the worked examples in [checks](checks). The axiom audit examines every project-owned constant in those modules. The [standalone examples](examples) exercise the public statements, including equality at zero and positive capacity.
 
 ```sh
-lake --wfail lean examples/SC07Step02Types.lean -- -DwarningAsError=true
+lake --wfail lean examples/SC08Step01Types.lean -- -DwarningAsError=true
 ```
 
 The website is static HTML in [site](site). After building Lean, use Python 3.11 or later to compare the API with the compiler, reproduce the blueprint, and check the site links.

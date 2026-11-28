@@ -1,5 +1,5 @@
 {
-  "source_commit": "e04b9d00f8ff412351834c7e62178c1a269fce28",
+  "source_commit": "f982a8ec49526551bb9ae4bb69ca420ef724174d",
   "source_hashes": {
     "ShannonCaseStudy.lean": "aa16d523cbb0d19ab018905978f83abe427e07bc7928b14d8d6865f1bea2852e",
     "checks/SC01PrefixConsumer.lean": "77a684b8937182e175fcfc6c59a6426a382bc2996b335d40253783ae81dad23e",
@@ -19,7 +19,10 @@
     "SC07FairBitFidelity.lean": "d188447698777adb88ea07ead1d1c5d205f82f5e7c6d15756f51d378b04d9961",
     "SC07ExactDistortion.lean": "659e30e1b2037146934f5db1556cd85d154a439728d9d022cd6f88ce03d076b4",
     "checks/SC07FidelityChecks.lean": "e0bedd77f855c3f20577606ae97d2ad95d49ece22b9ccb3b210430ecc2cc1e46",
-    "lakefile.toml": "d59b99de172cfccf74c0c01641f1879ec1d152018de98c26337c0a938036f15f",
+    "SC08PrefixError.lean": "8cb09cb18794c6a26bf50529ac7cb342c6bbab51209b85b75028abd07cb93834",
+    "SC08EndpointRates.lean": "664f6a23f8eeaddc424fcd2351d9a12d146041ff2c8ab48c3a8cb4190ae189f8",
+    "SC08CapacityBoundary.lean": "e89b88a48b02ef0a42677a6b32afb05dc501f04f8804dcd91928374500652dfb",
+    "lakefile.toml": "6651c815b59abfeb4c71bf25c39d530c838752bdac38d73d7e65c3e247ae962e",
     "lake-manifest.json": "4362a70a1e1cae0bd52116652567b2c66da2a0486e8772e7a499ed635d462b86",
     "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
   },
@@ -41,7 +44,10 @@
     "SC06TransmissionExamples": "checks/SC06TransmissionExamples.lean",
     "SC07FairBitFidelity": "SC07FairBitFidelity.lean",
     "SC07ExactDistortion": "SC07ExactDistortion.lean",
-    "SC07FidelityChecks": "checks/SC07FidelityChecks.lean"
+    "SC07FidelityChecks": "checks/SC07FidelityChecks.lean",
+    "SC08PrefixError": "SC08PrefixError.lean",
+    "SC08EndpointRates": "SC08EndpointRates.lean",
+    "SC08CapacityBoundary": "SC08CapacityBoundary.lean"
   },
   "declarations": [
     {
@@ -851,6 +857,62 @@
       "name": "ShannonCaseStudy.Checks.FairBitFidelity.constantFalse_distortion_information",
       "type": "(ShannonCaseStudy.FairBitFidelity.distortion fun x => PMF.pure false) = 1 / 2 ∧\n  (ShannonCaseStudy.FairBitFidelity.informationBits fun x => PMF.pure false) = 0",
       "universes": []
+    },
+    {
+      "documentation": "Protecting the first m symbols with all n channel uses costs at most the omitted\nfraction plus the source coding error and the maximal error of the channel code. ",
+      "end_line": 106,
+      "kind": "theorem",
+      "line": 39,
+      "module": "SC08PrefixError",
+      "name": "ShannonCaseStudy.Theorem11.exists_prefix_codes_le",
+      "type": "∀ {S : Type u} {X : Type v} {Y : Type w} [inst : Fintype S] [inst_1 : Fintype Y] (p : PMF S) (W : X → PMF Y)\n  {m n M : ℕ},\n  m ≤ n →\n    0 < n →\n      ∀ (hM : 1 ≤ M) (a : LeanInfoTheory.Shannon.BlockSourceCode S m M)\n        (b : LeanInfoTheory.Shannon.BlockChannelCode X Y n M),\n        ∃ E D,\n          ShannonCaseStudy.Theorem11.expectedSymbolErrorFraction p W n E D ≤\n            1 - ↑m / ↑n + LeanInfoTheory.Shannon.SourceCode.errorProbability a (p.iid m) +\n              b.maximalErrorProbability W hM",
+      "universes": [
+        "u",
+        "v",
+        "w"
+      ]
+    },
+    {
+      "documentation": "For a protected fraction strictly between zero and one, the prefix\ncompressor and full-length channel code share a positive budget. Their source\nerror and maximal channel error both vanish along all natural block lengths. ",
+      "end_line": 79,
+      "kind": "theorem",
+      "line": 19,
+      "module": "SC08EndpointRates",
+      "name": "ShannonCaseStudy.Theorem11.exists_prefix_code_families",
+      "type": "∀ {S : Type u} {X : Type v} {Y : Type w} [inst : Fintype S] [inst_1 : Fintype X] [inst_2 : Nonempty X]\n  [inst_3 : Fintype Y] (p : PMF S) (W : X → PMF Y) (ρ : ℝ),\n  0 < ρ →\n    ρ < 1 →\n      0 < LeanInfoTheory.Shannon.entropy p →\n        LeanInfoTheory.Shannon.entropy p = LeanInfoTheory.Shannon.channelCapacity W →\n          ∃ K,\n            ∃ (hK : ∀ (n : ℕ), 1 ≤ K n),\n              ∃ a b,\n                Filter.Tendsto\n                    (fun n => LeanInfoTheory.Shannon.SourceCode.errorProbability (a n) (p.iid ⌊ρ * ↑n⌋₊))\n                    Filter.atTop (nhds 0) ∧\n                  Filter.Tendsto (fun n => (b n).maximalErrorProbability W (hK n)) Filter.atTop (nhds 0)",
+      "universes": [
+        "u",
+        "v",
+        "w"
+      ]
+    },
+    {
+      "documentation": "At equality, one deterministic code family makes the expected symbol-error\nfraction tend to zero, with one channel use per source symbol. ",
+      "end_line": 81,
+      "kind": "theorem",
+      "line": 39,
+      "module": "SC08CapacityBoundary",
+      "name": "ShannonCaseStudy.Theorem11.exists_codes_tendsto_symbol_error_of_eq",
+      "type": "∀ {S : Type u} {X : Type v} {Y : Type w} [inst : Fintype S] [inst_1 : Fintype X] [inst_2 : Nonempty X]\n  [inst_3 : Fintype Y] (p : PMF S) (W : X → PMF Y),\n  LeanInfoTheory.Shannon.entropy p = LeanInfoTheory.Shannon.channelCapacity W →\n    ∃ E D,\n      Filter.Tendsto (fun n => ShannonCaseStudy.Theorem11.expectedSymbolErrorFraction p W n (E n) (D n))\n        Filter.atTop (nhds 0)",
+      "universes": [
+        "u",
+        "v",
+        "w"
+      ]
+    },
+    {
+      "documentation": "At or below capacity the expected symbol-error fraction can be made to\ntend to zero over all block lengths. ",
+      "end_line": 92,
+      "kind": "theorem",
+      "line": 85,
+      "module": "SC08CapacityBoundary",
+      "name": "ShannonCaseStudy.Theorem11.exists_codes_tendsto_symbol_error_of_le",
+      "type": "∀ {S : Type u} {X : Type v} {Y : Type w} [inst : Fintype S] [inst_1 : Fintype X] [inst_2 : Nonempty X]\n  [inst_3 : Fintype Y] (p : PMF S) (W : X → PMF Y),\n  LeanInfoTheory.Shannon.entropy p ≤ LeanInfoTheory.Shannon.channelCapacity W →\n    ∃ E D,\n      Filter.Tendsto (fun n => ShannonCaseStudy.Theorem11.expectedSymbolErrorFraction p W n (E n) (D n))\n        Filter.atTop (nhds 0)",
+      "universes": [
+        "u",
+        "v",
+        "w"
+      ]
     }
   ]
 }
