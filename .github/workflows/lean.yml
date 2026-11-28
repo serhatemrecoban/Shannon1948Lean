@@ -1,0 +1,62 @@
+name: Lean build and axiom audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.lean'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - '.github/workflows/lean.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6 # v1
+        with:
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Fetch the pinned mathlib artifacts
+        run: lake exe cache get --cache-from=master,legacy
+      - name: Check dependency revisions against the downstream lockfile
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import subprocess
+          import tomllib
+          config = tomllib.loads(pathlib.Path("lakefile.toml").read_text())
+          deps = config["require"]
+          pin = "d12af2d34d49ee493f55c8924cebff815b2953be"
+          assert deps == [{"name": "LeanInfoTheory", "git": "https://github.com/serhatemrecoban/LeanInfoTheory", "rev": pin}]
+          manifest = json.loads(pathlib.Path("lake-manifest.json").read_text())
+          packages = {p["name"]: p for p in manifest["packages"]}
+          assert packages["LeanInfoTheory"]["rev"] == pin
+          assert packages["mathlib"]["rev"] == "0df444a360eaa60ab8c11dca51a86af692955474"
+          for name, package in packages.items():
+              location = pathlib.Path(manifest["packagesDir"], name)
+              head = subprocess.check_output(["git", "-C", location, "rev-parse", "HEAD"], text=True).strip()
+              if head != package["rev"]:
+                  raise SystemExit(f"{name}: expected {package['rev']}, checked out {head}")
+          PY
+      - name: Build all modules and check their axiom dependencies
+        run: |
+          lake --wfail build
+          lake --wfail lean tools/validation/SC01Axioms.lean -- -DwarningAsError=true
+          git diff --exit-code -- lakefile.toml lake-manifest.json lean-toolchain

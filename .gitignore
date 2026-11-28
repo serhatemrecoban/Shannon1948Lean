@@ -1,0 +1,10 @@
+.lake/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+tmp/
+references/private/
+.shannon-review/
+.DS_Store
+Thumbs.db
