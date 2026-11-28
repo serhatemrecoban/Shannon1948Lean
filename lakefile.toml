@@ -1,0 +1,71 @@
+name = "shannon_case_study"
+defaultTargets = ["ShannonCaseStudy", "SC01PrefixConsumer", "SC01ChannelConsumer", "SC02Equivocation", "SC02EquivocationExample", "SC03PrefixEstimate", "SC03PrefixExamples", "SC04CoverCount", "SC04TypicalSequences", "SC04CoverExamples", "SC05Figure12aChannel", "SC05Figure12aCapacity", "SC05Figure12aChecks", "SC06SourceTransmission", "SC06TransmissionExamples", "SC07FairBitFidelity", "SC07ExactDistortion", "SC07FidelityChecks"]
+fixedToolchain = true
+enableArtifactCache = false
+
+[[require]]
+name = "LeanInfoTheory"
+git = "https://github.com/serhatemrecoban/LeanInfoTheory"
+rev = "d12af2d34d49ee493f55c8924cebff815b2953be"
+
+[[lean_lib]]
+name = "ShannonCaseStudy"
+
+[[lean_lib]]
+name = "SC01PrefixConsumer"
+srcDir = "checks"
+
+[[lean_lib]]
+name = "SC01ChannelConsumer"
+srcDir = "checks"
+
+[[lean_lib]]
+name = "SC02Equivocation"
+
+[[lean_lib]]
+name = "SC02EquivocationExample"
+srcDir = "checks"
+
+[[lean_lib]]
+name = "SC03PrefixEstimate"
+
+[[lean_lib]]
+name = "SC03PrefixExamples"
+srcDir = "checks"
+
+[[lean_lib]]
+name = "SC04CoverCount"
+
+[[lean_lib]]
+name = "SC04TypicalSequences"
+
+[[lean_lib]]
+name = "SC04CoverExamples"
+srcDir = "checks"
+
+[[lean_lib]]
+name = "SC05Figure12aChannel"
+
+[[lean_lib]]
+name = "SC05Figure12aCapacity"
+
+[[lean_lib]]
+name = "SC05Figure12aChecks"
+srcDir = "checks"
+
+[[lean_lib]]
+name = "SC06SourceTransmission"
+
+[[lean_lib]]
+name = "SC06TransmissionExamples"
+srcDir = "checks"
+
+[[lean_lib]]
+name = "SC07FairBitFidelity"
+
+[[lean_lib]]
+name = "SC07ExactDistortion"
+
+[[lean_lib]]
+name = "SC07FidelityChecks"
+srcDir = "checks"
