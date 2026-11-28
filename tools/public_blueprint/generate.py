@@ -179,7 +179,7 @@ def graph():
     previews = "".join(f'''<template id="preview-{e.key}"><p class="label">{escape(GROUPS[e.group])}</p><h2>{e.title}</h2>
 <p>{escape(e.statement)}</p><p><a href="index.html#{e.key}">Read the proof idea and Lean declarations</a></p></template>''' for e in ENTRIES)
     edges = "".join(f'<details><summary>{e.title}</summary>{dependency_list(e)}</details>' for e in ENTRIES if e.dependencies)
-    return f'''<p>The arrows trace the mathematical arguments. A solid arrow connects a proof ingredient to the result it supports. A dashed arrow connects a definition to an example that uses it. Select a statement to read it and highlight its immediate connections.</p>
+    return f'''<p>A node can group several Lean declarations, and an arrow can show a mathematical argument shared by their proofs. A solid arrow connects a proof ingredient to the result it supports. A dashed arrow connects a definition to an example that uses it. Select a statement to read it and highlight its immediate connections.</p>
 <div class="graph-legend"><span><i aria-hidden="true"></i>Proof ingredient</span><span><i class="legend-statement" aria-hidden="true"></i>Definition used in an example</span></div>
 <div class="graph-controls" hidden><label>View<select id="graph-view"><option value="all">Whole development</option>{options}</select></label>
 <label>Locate an entry<select id="graph-entry"><option value="">Choose a statement…</option>{entries}</select></label>
