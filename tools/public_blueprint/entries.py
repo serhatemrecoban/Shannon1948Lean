@@ -83,7 +83,7 @@ ENTRIES = [
           ("SC04TypicalSequences iidTwoClasses",), 0, 1),
     Entry("cover-rate", "counting", "Growth of the covering count",
           "Part I §7 and Appendix 3 · finite iid version of Theorem 4 · corrected pp. 14, 30",
-          "Fix 0 < q < 1. Let Mₙ(q) be the least number of words whose total mass is at least q. For an iid source on a finite alphabet, ln Mₙ(q)/n tends to the one-symbol entropy in nats. The first crossing in descending order has the same limit.",
+          "Fix 0 < q < 1. Let Mₙ(q) be the least number of length-n words whose total mass is at least q. For an iid source with symbol law p on a finite alphabet, ln Mₙ(q)/n tends to the one-symbol entropy H(p) in nats. At each length n, the first-crossing count in descending probability order equals Mₙ(q), so its natural logarithm divided by n also tends to H(p).",
           "At all sufficiently large block lengths, the typical set has mass at least q, and every set of mass at least q contains typical words of total mass at least q/2. The upper bound on the probability of each typical word then gives an exponential lower bound on the number of words in any such cover. Take logarithms, divide by n and shrink the typicality tolerance. Shannon’s broader setting permits sources with memory.",
           ("SC04TypicalSequences iidCoverBounds", "SC04TypicalSequences tendsto_minCoverRate", "SC04TypicalSequences tendsto_firstCoverRate"), 1, 0, ("ordering", "typicality")),
     Entry("rows", "capacity", "Four channel rows",
