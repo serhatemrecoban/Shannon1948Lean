@@ -34,10 +34,10 @@
 <div class="page-intro"><h1>Reproduce and cite</h1><p class="lead">Build the Lean modules, run the examples, and cite the exact version of the proofs you used.</p></div>
 <div class="article-layout"><nav class="contents" aria-label="Reproduction contents"><span class="label">On this page</span><a href="#build">Build</a><a href="#baseline">Dependency versions</a><a href="#validation">Validation</a><a href="#api-reference">API reference</a><a href="#citation">Citation and authors</a><a href="#resources">Further reading</a></nav>
 <div class="article">
-<section id="build"><h2>Build the formalization</h2><p>Install Git and <a href="https://github.com/leanprover/elan" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">elan</a>, the Lean toolchain manager. These commands select the published commit containing the proofs and all thirteen standalone examples. The <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/lean-toolchain" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">toolchain file</a> selects the required Lean version.</p>
+<section id="build"><h2>Build the formalization</h2><p>Install Git and <a href="https://github.com/leanprover/elan" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">elan</a>, the Lean toolchain manager. These commands select the published commit containing the proofs, all thirteen standalone examples and their matching API reference. The <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/f982a8ec49526551bb9ae4bb69ca420ef724174d/lean-toolchain" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">toolchain file</a> selects the required Lean version.</p>
 <div class="code-block copyable"><button class="copy-button" type="button" data-copy="build-commands" aria-label="Copy build commands">Copy commands</button><pre><code id="build-commands">git clone https://github.com/serhatemrecoban/Shannon1948Lean.git
 cd Shannon1948Lean
-git checkout --detach f982a8ec49526551bb9ae4bb69ca420ef724174d
+git checkout --detach 7c24b1e2c6e2bb846e7e4245c3b8e0a9ef0909a6
 lake exe cache get --cache-from=master,legacy
 lake --wfail build</code></pre><div class="copy-status" role="status" aria-live="polite"></div></div>
 <p>The cache command downloads compiled mathlib files. The build checks the project modules with warnings treated as errors.</p></section>
