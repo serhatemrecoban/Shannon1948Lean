@@ -19,6 +19,7 @@ NAME = "A Mathematical Theory of Communication"
 TAGLINE = "Selected results from Shannon’s 1948 paper, formalized in Lean with LeanInfoTheory v0.3.0."
 BY_KEY = {entry.key: entry for entry in ENTRIES}
 VOCABULARY = {("symbol-error", "flip-first")}
+EDGE_NOTES = {("reliable", "capacity-boundary"): "Used in the H ≤ C corollary"}
 
 
 def external(url, label, classes=""):
@@ -98,8 +99,9 @@ def contents():
 def dependency_list(entry):
     rows = []
     for key in entry.dependencies:
-        kind = "Definition used in this example" if (key, entry.key) in VOCABULARY else "Proof ingredient"
-        rows.append(f'<li><span class="bp-edge-kind">{kind}</span>{statement_link(key)}</li>')
+        edge = (key, entry.key)
+        kind = "Definition used in this example" if edge in VOCABULARY else "Proof ingredient"
+        rows.append(f'<li><span class="bp-edge-kind">{escape(EDGE_NOTES.get(edge, kind))}</span>{statement_link(key)}</li>')
     return '<ul class="bp-dependencies">' + "".join(rows) + "</ul>" if rows else ""
 
 
@@ -148,6 +150,10 @@ def graph_svg(view):
             edges.append(f'<path class="graph-edge{extra}" data-from="{prev}" data-to="{e.key}" '
                          f'd="M {start} {py+30} C {middle} {py+30}, {middle} {top+30}, {x-3} {top+30}" '
                          f'marker-end="url(#{view}-{color})"/>')
+            note = EDGE_NOTES.get((prev, e.key))
+            if note:
+                edges.append(f'<g class="graph-edge-note"><path d="M {middle} {top-4} V {top+25}" '
+                             f'aria-hidden="true"/><text x="{middle}" y="{top-8}">{escape(note)}</text></g>')
         # Keep the full title in the accessible name and use two lines on the canvas.
         words = e.title.split()
         pivot = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))

@@ -61,6 +61,10 @@
 .graph-view[hidden] {display:none}
 .dependency-svg {display:block;max-width:none;overflow:visible}
 .graph-edge {fill:none;stroke:#398164;stroke-width:1.35;opacity:.42;stroke-linejoin:round;transition:opacity .15s}
+.graph-edge-note {pointer-events:none}
+.graph-edge-note text {font-family:var(--sans);font-size:13px;text-anchor:middle;fill:#254437}
+.graph-edge-note path {fill:none;stroke:#668774}
+.graph-edge.is-muted + .graph-edge-note {opacity:.25}
 .edge-statement {stroke:#6c8aa8;stroke-dasharray:6 5}
 .graph-node rect {fill:#eff9f3;stroke:#408262;stroke-width:1.4}
 .graph-node text {font-family:var(--sans);font-size:14px;text-anchor:middle;fill:#254437;pointer-events:none}
