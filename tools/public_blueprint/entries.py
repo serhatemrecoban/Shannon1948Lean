@@ -53,7 +53,7 @@ UPSTREAM = {
 ENTRIES = [
     Entry("equivocation", "information", "Information in one observation",
           "Part I §6 and Part II §§11–12 · corrected pp. 12, 19–21",
-          "For two finite-valued observations, joint entropy is H(Y) + H(X | Y), and the information about X in Y is H(X) − H(X | Y). Both identities are in bits per observation. The underlying sample space can be infinite.",
+          "For two finite-valued observations, joint entropy is H(Y) + H(X | Y), and the information about X in Y is H(X) − H(X | Y). Both identities are in bits per observation. The underlying sample space may be infinite and carries a discrete probability mass function.",
           "Apply the released chain rule and mutual-information identity to the pushforward law of (X, Y). Divide each term by ln 2. When X is a fair bit and Y always equals zero, the received value has zero entropy and leaves one bit of uncertainty about X. The unused output has probability zero.",
           ("SC02Equivocation equivocationIdentitiesBits", "SC02EquivocationExample Checks.fairBitConditionalBits"), 0, 0),
     Entry("rounded", "coding", "Rounded prefix lengths",
@@ -98,7 +98,7 @@ ENTRIES = [
           ("SC05Figure12aCapacity Figure12a.capacity_bits", "SC05Figure12aCapacity Figure12a.uniform_attains", "SC05Figure12aCapacity Figure12a.firstThird_attains"), 1, 0, ("rows",)),
     Entry("symbol-error", "transmission", "Two error criteria",
           "Part II §13 · finite-block quantities for Theorem 11",
-          "Block-error probability is the chance that at least one decoded symbol is wrong. At every positive block length, the expected fraction of incorrectly decoded symbols is at most the block-error probability.",
+          "Block-error probability is the chance that at least one decoded symbol is wrong. At every positive block length, the expected fraction of incorrectly decoded symbols is at most the block-error probability. This comparison holds for any joint distribution of the source and decoded words. The Lean theorem proves it for the iid source and memoryless channel used here.",
           "Average the normalized Hamming distance over the source and channel outputs. It is zero for a correct block and at most one for any incorrect block. Summing this pointwise comparison under the same joint law bounds the expected fraction.",
           ("SC06SourceTransmission Theorem11.expectedSymbolErrorFraction", "SC06SourceTransmission Theorem11.expectedSymbolErrorFraction_bounds"), 0, 0),
     Entry("reliable", "transmission", "Transmission below capacity",
