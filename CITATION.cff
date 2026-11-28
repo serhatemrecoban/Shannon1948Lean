@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite this software with the commit used, and cite Claude E. Shannon’s 1948 paper separately."
+type: software
+title: "Shannon1948Lean: Selected results from A Mathematical Theory of Communication in Lean"
+authors:
+  - family-names: Coban
+    given-names: Serhat Emre
+repository-code: "https://github.com/serhatemrecoban/Shannon1948Lean"
+url: "https://serhatemrecoban.github.io/Shannon1948Lean/"

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Statements, assumptions and Lean proofs for six mathematical selections from Shannon’s 1948 paper.">
+<meta name="theme-color" content="#155799">
+<link rel="canonical" href="https://serhatemrecoban.github.io/Shannon1948Lean/results.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A Mathematical Theory of Communication">
+<meta property="og:title" content="Results · A Mathematical Theory of Communication">
+<meta property="og:description" content="Statements, assumptions and Lean proofs for six mathematical selections from Shannon’s 1948 paper.">
+<title>Results · A Mathematical Theory of Communication</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<p class="project-name"><a href="index.html">A Mathematical Theory of Communication</a></p>
+<p class="project-tagline">Selected results from Shannon’s 1948 paper, formalized in Lean with LeanInfoTheory v0.3.0.</p>
+<nav class="nav" aria-label="Main navigation">
+<a href="index.html">Overview</a>
+<a href="blueprint/index.html">Blueprint</a>
+<a href="api/index.html">Lean API</a>
+<a href="discussion.html">Discussion</a>
+<a href="reproduce.html">Reproduce &amp; cite</a>
+<a class="repo-link" href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">GitHub</a>
+<a class="paper-link" href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">Paper</a>
+<a href="https://serhatemrecoban.github.io/LeanInfoTheory/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">LeanInfoTheory</a>
+</nav></div></header>
+<main id="main" class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Overview</a> / <span aria-current="page">Results</span></nav>
+<div class="page-intro"><h1>Results</h1><p class="lead">Six selections from Shannon’s paper, with their assumptions, units and links to the Lean proofs.</p></div>
+<nav class="subnav" aria-label="Results sections"><a href="#equivocation">Equivocation</a> <a href="#prefix">Prefix coding</a> <a href="#typicality">Typical sequences</a> <a href="#capacity">Figure 12a</a> <a href="#transmission">Noisy transmission</a> <a href="#fidelity">Fidelity</a></nav>
+<section class="result-section" id="equivocation"><header><p class="eyebrow">§§6, 11–12</p><h2>Entropy and equivocation</h2></header><div class="result-body">
+<p>Let <var>X</var> be the finite-valued observation sent and <var>Y</var> the observation received. Shannon calls the receiver’s remaining uncertainty about <var>X</var> its equivocation. The case study gives both equalities in bits per observation.</p>
+<div class="equation">H(X,Y) = H(Y) + H(X | Y)<br>I(X;Y) = H(X) − H(X | Y)</div>
+<p>For a fair source bit and a receiver that always sees zero, the equivocation is one bit and the mutual information is zero. The unobserved output contributes zero weight to conditional entropy.</p>
+<details><summary>Lean declarations</summary><div class="source-list">
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC02Equivocation.lean#L16" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">equivocationIdentitiesBits</a>
+</div></details></div></section>
+<section class="result-section" id="prefix"><header><p class="eyebrow">§9 · Theorem 9, second proof</p><h2>Expected length of binary prefix codes</h2></header><div class="result-body">
+<p>For any probability law on words of positive length <var>n</var> over a finite alphabet, there is a prefix code assigning each supported word <var>w</var> the rounded length ⌈−log₂ P(<var>w</var>)⌉. If <var>L</var> is its expected length and <var>H</var> is the block entropy in bits, then</p>
+<div class="equation">H/n ≤ L/n &lt; H/n + 1/n.<small>All three quantities are in bits per source symbol.</small></div>
+<p>A minimizing code exists and satisfies the same bounds. The distribution may include dependent coordinates. Repeating a single fair bit twice yields two possible blocks, 00 and 11. Their optimal cost is one bit per block, or half a bit per symbol.</p>
+<details><summary>Lean declarations</summary><div class="source-list">
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC03PrefixEstimate.lean#L14" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">roundedPrefixLengthPerSymbol</a>
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC03PrefixEstimate.lean#L30" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">optimalPrefixLengthPerSymbol</a>
+</div></details></div></section>
+<section class="result-section" id="typicality"><header><p class="eyebrow">§7 · Theorems 3 and 4, Appendix 3</p><h2>Typical sequences and minimum covering counts</h2></header><div class="result-body">
+<p>For iid symbols on a finite alphabet, the normalized negative log probability of a word concentrates around the source entropy. Choose any fixed probability mass <var>q</var> strictly between zero and one. Let <var>Mₙ(q)</var> be the fewest length-<var>n</var> words whose total probability reaches <var>q</var>. Then</p>
+<div class="equation">lim<sub>n → ∞</sub> log Mₙ(q) / n = H(p).<small>The logarithm is natural and the limit is in nats per symbol.</small></div>
+<p>At each finite length, sorting words by decreasing mass and stopping when their cumulative mass first reaches or exceeds <var>q</var> attains this minimum. This finite ordering argument works for arbitrary block laws and allows ties.</p>
+<details><summary>Lean declarations</summary><div class="source-list">
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC04TypicalSequences.lean#L40" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">iidTwoClasses</a>
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC04CoverCount.lean#L131" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">firstCoverCount_eq_minCoverCount</a>
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC04TypicalSequences.lean#L103" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">tendsto_minCoverRate</a>
+</div></details></div></section>
+<section class="result-section" id="capacity"><header><p class="eyebrow">§16 · Figure 12a</p><h2>One bit per use in Figure 12a</h2></header><div class="result-body">
+<p>Every input in the four-symbol channel gives two equally likely outputs. Hence the conditional output entropy is one bit for any input distribution. The output entropy is at most two bits, giving mutual information at most one bit.</p>
+<div class="equation">I(X;Y) = H(Y) − 1 ≤ 1.<small>Bits per channel use.</small></div>
+<p>Both the uniform input distribution and the equal mixture of the first and third symbols give uniform output. Each therefore attains the bound. See the <a href="index.html#channel">four transition rows</a>.</p>
+<details><summary>Lean declarations</summary><div class="source-list">
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC05Figure12aChannel.lean#L49" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">mutualInfo_eq_outputEntropy_sub_log_two</a>
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC05Figure12aCapacity.lean#L68" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">capacity_bits</a>
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC05Figure12aCapacity.lean#L73" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">uniform_attains</a>
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC05Figure12aCapacity.lean#L80" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">firstThird_attains</a>
+</div></details></div></section>
+<section class="result-section" id="transmission"><header><p class="eyebrow">§13 · Theorem 11</p><h2>Reliable transmission below capacity</h2></header><div class="result-body">
+<p>Take a finite iid source of entropy <var>H</var> and a finite memoryless channel of capacity <var>C</var>, with one channel use per source symbol. When <var>H</var> &lt; <var>C</var>, there is one family of deterministic encoders and decoders whose block error probability and expected fraction of incorrectly decoded symbols both tend to zero. Vanishing block error requires <var>H</var> ≤ <var>C</var>.</p>
+<p>The bound on symbol error follows by counting mismatches within each block. On a noiseless binary channel, flipping just the first decoded bit in every positive-length block makes every block wrong while the fraction of wrong symbols is 1/<var>n</var>. This example explains why the converse specifies the error criterion.</p>
+<p class="contract">The rate comparison uses nats per source symbol and nats per channel use. The achievability theorem assumes strict inequality. Sources with memory and the full equivocation tradeoff are outside its scope.</p>
+<details><summary>Lean declarations</summary><div class="source-list">
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC06SourceTransmission.lean#L68" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">exists_codes_tendsto_block_and_symbol_error</a>
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC06TransmissionExamples.lean#L21" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">fairBit_constant_no_vanishing_block_error</a>
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC06TransmissionExamples.lean#L52" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">flipFirst_errors</a>
+</div></details></div></section>
+<section class="result-section" id="fidelity"><header><p class="eyebrow">Corrected §§27–28 · October §§26–27</p><h2>One fair bit at exact distortion</h2></header><div class="result-body">
+<p>Fix a fair bit <var>X</var> and choose a binary reconstruction <var>Y</var>. At each prescribed mismatch probability <var>d</var> between zero and one, the least possible mutual information is</p>
+<div class="equation">min<sub>Pr(Y ≠ X) = d</sub> I(X;Y) = 1 − h₂(d).<small>Here h₂ is the binary entropy in bits.</small></div>
+<p>The lower bound applies to every binary reconstruction rule. Independently flipping the input with probability <var>d</var> attains it. The minimum is one bit at exact distortion zero, zero bits at one half and one bit at one. This evaluates the paper’s fixed-fidelity definition for one source symbol. Theorem 21 on operational coding and Theorem 22 on a white-noise source lie outside this calculation.</p>
+<details><summary>Lean declarations</summary><div class="source-list">
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC07FairBitFidelity.lean#L30" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">lowerBound</a>
+<a class="source-link" href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC07ExactDistortion.lean#L19" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">attainedMinimum</a>
+</div></details></div></section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<p>A Mathematical Theory of Communication · LeanInfoTheory v0.3.0 · Lean 4.33.1</p>
+<div class="footer-links"><a href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">Source</a><a href="reproduce.html#citation">Cite this work</a><a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/main/AUTHORS.md" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">Credits</a></div>
+</div></footer>
+<span id="new-tab-hint" class="visually-hidden">Opens in a new tab</span>
+</body>
+</html>

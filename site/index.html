@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Selected finite-alphabet results from Claude E. Shannon’s 1948 paper, formalized in Lean with LeanInfoTheory v0.3.0.">
+<meta name="theme-color" content="#155799">
+<link rel="canonical" href="https://serhatemrecoban.github.io/Shannon1948Lean/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A Mathematical Theory of Communication">
+<meta property="og:title" content="Overview · A Mathematical Theory of Communication">
+<meta property="og:description" content="Selected finite-alphabet results from Claude E. Shannon’s 1948 paper, formalized in Lean with LeanInfoTheory v0.3.0.">
+<title>A Mathematical Theory of Communication</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+<h1 class="project-name">A Mathematical Theory of Communication</h1>
+<p class="project-tagline">Selected results from Shannon’s 1948 paper, formalized in Lean with LeanInfoTheory v0.3.0.</p>
+<nav class="nav" aria-label="Main navigation">
+<a href="index.html" aria-current="page">Overview</a>
+<a href="blueprint/index.html">Blueprint</a>
+<a href="api/index.html">Lean API</a>
+<a href="discussion.html">Discussion</a>
+<a href="reproduce.html">Reproduce &amp; cite</a>
+<a class="repo-link" href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">GitHub</a>
+<a class="paper-link" href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">Paper</a>
+<a href="https://serhatemrecoban.github.io/LeanInfoTheory/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">LeanInfoTheory</a>
+</nav></div></header>
+<main id="main" class="wrap">
+<div class="project-status"><p><strong>Formalized in Lean.</strong> Selected finite-alphabet results from both installments of Shannon’s 1948 paper, built on <strong>LeanInfoTheory v0.3.0</strong>. The <a href="results.html">results guide</a> gives the statement and assumptions for each proof.</p></div>
+<section aria-labelledby="about">
+<h2 id="about">About the project</h2>
+<p>How many bits does it take to describe a message? How much can a receiver recover when the channel is noisy? Claude E. Shannon treated these questions together in <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint"><em>A Mathematical Theory of Communication</em></a>, published in the <em>Bell System Technical Journal</em> in July and October 1948.</p>
+<p>The case study follows six topics, from entropy and prefix codes to reliable transmission and reconstruction with prescribed distortion. The results guide gives the finite probability models and units used in each statement.</p>
+<div class="credits"><p><strong>Paper author</strong> · Claude E. Shannon</p><p><strong>Lean formalization</strong> · <a href="https://serhatemrecoban.github.io/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">Serhat Emre Coban</a></p></div>
+</section>
+<section class="section" aria-labelledby="reading">
+<h2 id="reading">Read the formalization</h2>
+<ul>
+<li><a href="results.html">Main results</a> — the mathematical statements, source passages and Lean declarations.</li>
+<li><a href="blueprint/index.html">Mathematical blueprint</a> — definitions and proofs by topic. Read <a href="blueprint/guide.html">how the ideas connect</a> or explore the <a href="blueprint/dep_graph_document.html">dependency graph</a>.</li>
+<li><a href="api/index.html">Lean API</a> — search the project’s declarations and inspect their types and source.</li>
+<li><a href="discussion.html">Discussion</a> — the working edition, the finite models and the choice of units.</li>
+<li><a href="reproduce.html">Reproduce and cite</a> — build the project, inspect its dependency versions and cite the paper and software.</li>
+</ul>
+</section>
+<section class="section" aria-labelledby="channel">
+<h2 id="channel">A channel that carries one bit</h2>
+<p>Shannon’s Figure 12a has four input and four output symbols. Each input can give two equally likely outputs. The entries below are the probabilities of receiving each output given the input in that row.</p>
+<figure class="channel-figure">
+<table class="channel-matrix"><caption>Transition law of Figure 12a</caption>
+<thead><tr><th scope="col">Input</th><th scope="col">Output 1</th><th scope="col">Output 2</th><th scope="col">Output 3</th><th scope="col">Output 4</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td class="positive">½</td><td class="positive">½</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">2</th><td>0</td><td class="positive">½</td><td class="positive">½</td><td>0</td></tr>
+<tr><th scope="row">3</th><td>0</td><td>0</td><td class="positive">½</td><td class="positive">½</td></tr>
+<tr><th scope="row">4</th><td class="positive">½</td><td>0</td><td>0</td><td class="positive">½</td></tr>
+</tbody></table>
+</figure>
+<p>Use inputs 1 and 3 with equal probability. Their possible outputs are disjoint, so the receiver can recover which input was sent. This transmits one bit per use. The <a href="results.html#capacity">capacity proof</a> shows that one bit is also the maximum over <em>all</em> input distributions.</p>
+</section>
+<section class="section" aria-labelledby="results">
+<h2 id="results">Main formalized results</h2>
+<ul class="result-list">
+<li><a href="results.html#equivocation"><strong>Entropy and equivocation.</strong></a> The chain rule and the information gained from one finite observation.</li>
+<li><a href="results.html#prefix"><strong>Prefix coding.</strong></a> The expected length per symbol of a prefix code for a finite block, including blocks with dependent symbols.</li>
+<li><a href="results.html#typicality"><strong>Typical sequences and covering counts.</strong></a> The exponential growth rate of the fewest words that carry a fixed mass under an iid source.</li>
+<li><a href="results.html#capacity"><strong>Channel capacity.</strong></a> Two input distributions attaining one bit per use in Figure 12a.</li>
+<li><a href="results.html#transmission"><strong>Reliable transmission.</strong></a> Vanishing block and symbol error below capacity for a finite iid source and a memoryless channel.</li>
+<li><a href="results.html#fidelity"><strong>Fidelity.</strong></a> The least mutual information needed to reproduce one fair bit at an exact mismatch probability.</li>
+</ul>
+</section>
+<section class="section" aria-labelledby="edition">
+<h2 id="edition">Reading the two editions</h2>
+<p>The formalization follows the combined corrected edition. For example, its §§27–28 on fidelity correspond to §§26–27 of the October installment. The <a href="discussion.html#editions">edition notes</a> also give page references for the normalization of code lengths and the source-rate and channel-capacity formulas.</p>
+</section>
+<section class="section" aria-labelledby="library">
+<h2 id="library">Built on LeanInfoTheory</h2>
+<p><a href="https://serhatemrecoban.github.io/LeanInfoTheory/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">LeanInfoTheory</a> supplies the finite probability laws, entropy identities, prefix-code estimates, typical-sequence bounds, source–channel separation theorem and Fano inequality used here. The project combines them into the <a href="results.html">paper-specific results</a> and gives concrete examples that can be checked independently.</p>
+</section>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<p>A Mathematical Theory of Communication · LeanInfoTheory v0.3.0 · Lean 4.33.1</p>
+<div class="footer-links"><a href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">Source</a><a href="reproduce.html#citation">Cite this work</a><a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/main/AUTHORS.md" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">Credits</a></div>
+</div></footer>
+<span id="new-tab-hint" class="visually-hidden">Opens in a new tab</span>
+</body>
+</html>

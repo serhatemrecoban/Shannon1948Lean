@@ -1,0 +1,30 @@
+<section aria-labelledby="source-information">
+<h2 id="source-information">Start with a source and an observation</h2>
+<div class="argument-foundation">
+<span class="label">Entropy and information · Parts I and II</span>
+<h3>How much uncertainty does a received symbol remove?</h3>
+<p>Let X denote the source and Y the receiver’s observation. Equivocation is the uncertainty remaining about X after learning Y. For finite-valued observations, <a href="index.html#equivocation">the entropy and information identities</a> express that uncertainty in bits. A constant output gives a simple test. For a fair source bit, it leaves one full bit unknown.</p>
+</div>
+</section>
+<section aria-labelledby="source-blocks">
+<h2 id="source-blocks">Two ways to measure a source block</h2>
+<div class="argument-branches">
+<div class="argument-branch"><span class="label">Average description length · §9</span><h3>How many binary digits does a prefix code use?</h3>
+<p><a href="index.html#rounded">The rounded-length bound</a> starts with one finite block law. A supported word of probability p &gt; 0 receives ⌈−log₂ p⌉ digits. Averaging over the law and dividing by the blocklength gives a per-symbol cost within 1/n of the entropy per symbol. This also bounds <a href="index.html#optimal">the attained optimum</a>.</p></div>
+<div class="argument-branch"><span class="label">Fixed probability mass · §7</span><h3>How many distinct words suffice?</h3>
+<p>Here the cost is a count. <a href="index.html#ordering">Descending order</a> gives a smallest set collecting at least a fixed probability q, with 0 &lt; q &lt; 1. For iid draws, <a href="index.html#typicality">typicality</a> places most of the mass on words of approximately exp(−nH) probability. Consequently, <a href="index.html#cover-rate">the logarithm of the minimum count</a> grows at rate H nats per symbol.</p></div>
+</div>
+</section>
+<section aria-labelledby="channel-questions">
+<h2 id="channel-questions">What can a noisy channel carry?</h2>
+<p>The <a href="index.html#figure-capacity">Figure 12a calculation</a> fixes a transition law and optimizes over input distributions. Every row has entropy one bit. The contribution of row x to conditional output entropy is its input probability p(x) times that one bit. A prior producing a uniform output reaches one bit of mutual information per use. Two different priors meet the bound.</p>
+<p><a href="index.html#reliable">Theorem 11 in the finite iid and memoryless setting</a> addresses sequences of codes. With one channel use per source symbol, compare source entropy H and capacity C in the same units. At H &lt; C the released separation theorem supplies a family with vanishing block error. A <a href="index.html#symbol-error">pointwise bound on symbol errors</a> gives the second conclusion for that same family.</p>
+<p><a href="index.html#flip-first">Changing one bit in each decoded word</a> explains the direction of the bound. At length n, this gives an error fraction of 1/n even though every block is wrong. The converse in the formalization assumes vanishing <em>block</em> error and gives H ≤ C.</p>
+</section>
+<section aria-labelledby="fix-law">
+<h2 id="fix-law">Fix the source and vary the reconstruction</h2>
+<div class="argument-foundation">
+<span class="label">Fidelity · Part V</span><h3>How little information can a reconstruction carry?</h3>
+<p>For a fair bit X and binary reproduction Y, prescribe the mismatch probability Pr[X ≠ Y] = d. The <a href="index.html#fano">binary Fano bound</a> forces every such output to carry at least 1 − h₂(d) bits about X. <a href="index.html#minimum">The crossover-d binary symmetric channel</a> meets the distortion exactly and attains the minimum.</p>
+<p>At d = 1, the output always identifies the input by complementation. With an upper budget of one, a constant output is admissible and carries zero information. The <a href="index.html#endpoints">endpoint calculations</a> show where the equality constraint enters the conclusion.</p></div>
+</section>

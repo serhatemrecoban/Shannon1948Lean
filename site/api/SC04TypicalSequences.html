@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search the Lean declarations for selected results from Shannon’s 1948 paper, with compiler-checked types and links to their definitions.">
+<meta name="theme-color" content="#155799"><link rel="canonical" href="https://serhatemrecoban.github.io/Shannon1948Lean/api/SC04TypicalSequences.html">
+<title>SC04TypicalSequences · Shannon 1948 Lean API</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="api.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><p class="project-name"><a href="../index.html">A Mathematical Theory of Communication</a></p>
+<p class="project-tagline">Selected results from Shannon’s 1948 paper, formalized in Lean with LeanInfoTheory v0.3.0.</p>
+<nav class="nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../blueprint/index.html">Blueprint</a><a href="index.html" aria-current="page">Lean API</a><a href="../discussion.html">Discussion</a><a href="../reproduce.html">Reproduce &amp; cite</a><a class="repo-link" href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">GitHub</a><a class="paper-link" href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Paper</a><a href="https://serhatemrecoban.github.io/LeanInfoTheory/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">LeanInfoTheory</a></nav></div></header>
+<main class="wrap api-page" id="main"><div class="page-intro"><p class="eyebrow">Module reference</p><h1><code>SC04TypicalSequences</code></h1>
+<p class="lead">4 public declarations.</p><pre><code>import SC04TypicalSequences</code></pre>
+<p><a href="index.html">All modules &amp; search</a> · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC04TypicalSequences.lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Module source</a></p></div><nav class="api-module-contents" aria-label="Module declarations"><details><summary>Declarations in this module</summary><ul><li><a href="#ShannonCaseStudy.iidTwoClasses"><code>iidTwoClasses</code></a></li><li><a href="#ShannonCaseStudy.iidCoverBounds"><code>iidCoverBounds</code></a></li><li><a href="#ShannonCaseStudy.tendsto_minCoverRate"><code>tendsto_minCoverRate</code></a></li><li><a href="#ShannonCaseStudy.tendsto_firstCoverRate"><code>tendsto_firstCoverRate</code></a></li></ul></details></nav><article class="api-declaration" id="ShannonCaseStudy.iidTwoClasses"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC04TypicalSequences.lean#L40" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 40</a></p><h2><a href="#ShannonCaseStudy.iidTwoClasses"><code>ShannonCaseStudy.iidTwoClasses</code></a></h2><pre class="api-docstring">At every sufficiently large length the exceptional class has mass less
+than `ε`. Each remaining word has positive probability, and its negative log
+probability per symbol differs from the source entropy by less than `δ`.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>∀ {A : Type u} [inst : Fintype A] (p : PMF A) (ε δ : ℝ),
+  0 &lt; ε →
+    0 &lt; δ →
+      ∃ N₀,
+        0 &lt; N₀ ∧
+          ∀ n ≥ N₀,
+            ∃ B,
+              ShannonCaseStudy.coverMass (p.iid n) B &lt; ε ∧
+                ∀ w ∉ B,
+                  0 &lt; ((p.iid n) w).toReal ∧
+                    |-Real.log ((p.iid n) w).toReal / ↑n - LeanInfoTheory.Shannon.entropy p| &lt; δ</code></pre></article>
+<article class="api-declaration" id="ShannonCaseStudy.iidCoverBounds"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC04TypicalSequences.lean#L61" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 61</a></p><h2><a href="#ShannonCaseStudy.iidCoverBounds"><code>ShannonCaseStudy.iidCoverBounds</code></a></h2><pre class="api-docstring">Eventually the supported typical words cover the threshold and fit within
+the upper entropy bound. At the same lengths every qualifying cover satisfies
+the lower cardinality bound.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>∀ {A : Type u} [inst : Fintype A] (p : PMF A) (q : ↑(Set.Ioo 0 1)) (δ : ℝ),
+  0 &lt; δ →
+    ∀ᶠ (n : ℕ) in Filter.atTop,
+      have P := p.iid n;
+      have T := LeanInfoTheory.Shannon.weakTypicalSet p n δ;
+      ↑q ≤ ShannonCaseStudy.coverMass P T ∧
+        ↑T.card ≤ Real.exp (↑n * (LeanInfoTheory.Shannon.entropy p + δ)) ∧
+          ∀ (S : Finset (Fin n → A)),
+            ↑q ≤ ShannonCaseStudy.coverMass P S →
+              ↑q / 2 * Real.exp (↑n * (LeanInfoTheory.Shannon.entropy p - δ)) ≤ ↑S.card</code></pre></article>
+<article class="api-declaration" id="ShannonCaseStudy.tendsto_minCoverRate"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC04TypicalSequences.lean#L103" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 103</a></p><h2><a href="#ShannonCaseStudy.tendsto_minCoverRate"><code>ShannonCaseStudy.tendsto_minCoverRate</code></a></h2><pre class="api-docstring">At each fixed interior probability threshold the normalized log of the
+minimum covering count tends to the one-letter entropy in nats.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>∀ {A : Type u} [inst : Fintype A] (p : PMF A) (q : ↑(Set.Ioo 0 1)),
+  Filter.Tendsto (fun n =&gt; LeanInfoTheory.Shannon.codeRate n (ShannonCaseStudy.minCoverCount (p.iid n) q))
+    Filter.atTop (nhds (LeanInfoTheory.Shannon.entropy p))</code></pre></article>
+<article class="api-declaration" id="ShannonCaseStudy.tendsto_firstCoverRate"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/SC04TypicalSequences.lean#L133" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 133</a></p><h2><a href="#ShannonCaseStudy.tendsto_firstCoverRate"><code>ShannonCaseStudy.tendsto_firstCoverRate</code></a></h2><pre class="api-docstring">Shannon’s descending cumulative crossing has the same fixed-threshold
+limit for every family of tie orderings.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>∀ {A : Type u} [inst : Fintype A] (p : PMF A) (q : ↑(Set.Ioo 0 1))
+  (e : (n : ℕ) → Fin (Fintype.card (Fin n → A)) ≃ (Fin n → A)),
+  (∀ (n : ℕ), Antitone fun i =&gt; ((p.iid n) ((e n) i)).toReal) →
+    Filter.Tendsto
+      (fun n =&gt; LeanInfoTheory.Shannon.codeRate n (ShannonCaseStudy.firstCoverCount (p.iid n) (e n) q))
+      Filter.atTop (nhds (LeanInfoTheory.Shannon.entropy p))</code></pre></article>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><p>Shannon 1948 Lean API · LeanInfoTheory v0.3.0 · Lean 4.33.1</p><div class="footer-links"><a href="index.html">API index</a><a href="../reproduce.html">Reproduce &amp; cite</a><a href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Repository</a></div></div></footer>
+</body></html>

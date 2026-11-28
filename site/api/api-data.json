@@ -1,0 +1,856 @@
+{
+  "source_commit": "e04b9d00f8ff412351834c7e62178c1a269fce28",
+  "source_hashes": {
+    "ShannonCaseStudy.lean": "aa16d523cbb0d19ab018905978f83abe427e07bc7928b14d8d6865f1bea2852e",
+    "checks/SC01PrefixConsumer.lean": "77a684b8937182e175fcfc6c59a6426a382bc2996b335d40253783ae81dad23e",
+    "checks/SC01ChannelConsumer.lean": "8b1affd5e2332f8cbe2648229299d7eb7534f79cb19ca539d01c1f3d2f3674ef",
+    "SC02Equivocation.lean": "e64b18d6b6f645e7c47aaab25105d12ffaef748666e64369c9a0074498e18fdf",
+    "checks/SC02EquivocationExample.lean": "91c999964fc96614d0532338e493bec561c78f8aaf66ebd0035fa918dad4ef4f",
+    "SC03PrefixEstimate.lean": "77a931f03d17288e36609b9377924d898f341e979ecbd76ffed79d177d673950",
+    "checks/SC03PrefixExamples.lean": "f047621f34387dce0a7b45137c8f6d967fa3e57080e889e3830c2129806a27b1",
+    "SC04CoverCount.lean": "5a468ff678928c13586c23ab033a9dc659e1536009ad390c2c91076d8d38ed41",
+    "SC04TypicalSequences.lean": "d102256de0a1158fa7f7e481b48f6a2792da3e8ccab0beb61fe4851ad5f81418",
+    "checks/SC04CoverExamples.lean": "b9fd4488ec6f5e381d9ebd95082a7fb3ef360a4d605e188ecefa69b7615c95fb",
+    "SC05Figure12aChannel.lean": "396e36674a6f785731eee8bb489f1157c2ec857260ed424f898129b760a81e55",
+    "SC05Figure12aCapacity.lean": "6bb1dd0684822902a0a29c8b5ee3e73af7d4a02eba92aa2dc9d1ea2238556d30",
+    "checks/SC05Figure12aChecks.lean": "fb460c37aa2e1f573901cead6918e65092b22a4bf06d18e4bf39f5bb65c999aa",
+    "SC06SourceTransmission.lean": "62c74333ed6cfaee702d17dc3a896665df10c3876aaacc5e6ba96f8b39fd6528",
+    "checks/SC06TransmissionExamples.lean": "444a932906180b430de51b92e2bbeb37f202a07c4acaa020d7001c45021b4bca",
+    "SC07FairBitFidelity.lean": "d188447698777adb88ea07ead1d1c5d205f82f5e7c6d15756f51d378b04d9961",
+    "SC07ExactDistortion.lean": "659e30e1b2037146934f5db1556cd85d154a439728d9d022cd6f88ce03d076b4",
+    "checks/SC07FidelityChecks.lean": "e0bedd77f855c3f20577606ae97d2ad95d49ece22b9ccb3b210430ecc2cc1e46",
+    "lakefile.toml": "d59b99de172cfccf74c0c01641f1879ec1d152018de98c26337c0a938036f15f",
+    "lake-manifest.json": "4362a70a1e1cae0bd52116652567b2c66da2a0486e8772e7a499ed635d462b86",
+    "lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "modules": {
+    "ShannonCaseStudy": "ShannonCaseStudy.lean",
+    "SC01PrefixConsumer": "checks/SC01PrefixConsumer.lean",
+    "SC01ChannelConsumer": "checks/SC01ChannelConsumer.lean",
+    "SC02Equivocation": "SC02Equivocation.lean",
+    "SC02EquivocationExample": "checks/SC02EquivocationExample.lean",
+    "SC03PrefixEstimate": "SC03PrefixEstimate.lean",
+    "SC03PrefixExamples": "checks/SC03PrefixExamples.lean",
+    "SC04CoverCount": "SC04CoverCount.lean",
+    "SC04TypicalSequences": "SC04TypicalSequences.lean",
+    "SC04CoverExamples": "checks/SC04CoverExamples.lean",
+    "SC05Figure12aChannel": "SC05Figure12aChannel.lean",
+    "SC05Figure12aCapacity": "SC05Figure12aCapacity.lean",
+    "SC05Figure12aChecks": "checks/SC05Figure12aChecks.lean",
+    "SC06SourceTransmission": "SC06SourceTransmission.lean",
+    "SC06TransmissionExamples": "checks/SC06TransmissionExamples.lean",
+    "SC07FairBitFidelity": "SC07FairBitFidelity.lean",
+    "SC07ExactDistortion": "SC07ExactDistortion.lean",
+    "SC07FidelityChecks": "checks/SC07FidelityChecks.lean"
+  },
+  "declarations": [
+    {
+      "documentation": "Both positions in the block contain the same fair bit. ",
+      "end_line": 12,
+      "kind": "def",
+      "line": 11,
+      "module": "SC01PrefixConsumer",
+      "name": "ShannonCaseStudy.Checks.repeatedBit",
+      "type": "PMF (Fin 2 → Bool)",
+      "universes": []
+    },
+    {
+      "documentation": "The word 01 has zero mass because the repeated bit has equal coordinates. ",
+      "end_line": 23,
+      "kind": "theorem",
+      "line": 15,
+      "module": "SC01PrefixConsumer",
+      "name": "ShannonCaseStudy.Checks.repeatedBitMixedWordMass",
+      "type": "(ShannonCaseStudy.Checks.repeatedBit fun i => decide (i = 1)) = 0",
+      "universes": []
+    },
+    {
+      "documentation": "A binary prefix code realizes the rounded information of each supported block. ",
+      "end_line": 30,
+      "kind": "theorem",
+      "line": 26,
+      "module": "SC01PrefixConsumer",
+      "name": "ShannonCaseStudy.Checks.repeatedBitRoundedCode",
+      "type": "∃ c,\n  LeanInfoTheory.Shannon.IsBinaryPrefixCode c ∧\n    (∀ (a : ↥ShannonCaseStudy.Checks.repeatedBit.supportFinset),\n        (c a).length = ⌈-Real.logb 2 (ShannonCaseStudy.Checks.repeatedBit ↑a).toReal⌉₊) ∧\n      LeanInfoTheory.Shannon.expectedCodewordLength ShannonCaseStudy.Checks.repeatedBit c <\n        LeanInfoTheory.Shannon.natsToBits\n            (LeanInfoTheory.Shannon.entropy ShannonCaseStudy.Checks.repeatedBit) +\n          1",
+      "universes": []
+    },
+    {
+      "documentation": "The optimal mean binary code length lies within one bit of the block entropy. ",
+      "end_line": 36,
+      "kind": "theorem",
+      "line": 33,
+      "module": "SC01PrefixConsumer",
+      "name": "ShannonCaseStudy.Checks.repeatedBitOptimalBounds",
+      "type": "LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.entropy ShannonCaseStudy.Checks.repeatedBit) ≤\n    LeanInfoTheory.Shannon.optimalPrefixLength ShannonCaseStudy.Checks.repeatedBit ∧\n  LeanInfoTheory.Shannon.optimalPrefixLength ShannonCaseStudy.Checks.repeatedBit <\n    LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.entropy ShannonCaseStudy.Checks.repeatedBit) + 1",
+      "universes": []
+    },
+    {
+      "documentation": "The output equals the input bit with probability one. ",
+      "end_line": 10,
+      "kind": "def",
+      "line": 10,
+      "module": "SC01ChannelConsumer",
+      "name": "ShannonCaseStudy.Checks.binaryIdentityChannel",
+      "type": "Bool → PMF Bool",
+      "universes": []
+    },
+    {
+      "documentation": "The channel capacity in nats per use is the least upper bound of achievable rates. ",
+      "end_line": 16,
+      "kind": "theorem",
+      "line": 13,
+      "module": "SC01ChannelConsumer",
+      "name": "ShannonCaseStudy.Checks.binaryIdentityCapacity",
+      "type": "IsLUB {R | LeanInfoTheory.Shannon.IsAchievableRate ShannonCaseStudy.Checks.binaryIdentityChannel R}\n  (LeanInfoTheory.Shannon.channelCapacity ShannonCaseStudy.Checks.binaryIdentityChannel)",
+      "universes": []
+    },
+    {
+      "documentation": "Shannon's `H_y(x)` is the equivocation about the sent observation `X` given\nthe received observation `Y`. Both identities use bits per observation.\n\nIn the corrected edition, §6 (p. 12) gives the chain rule, §11 (p. 19) gives\nboth conditioning directions, and §12 (pp. 20–21) subtracts equivocation from\nsource entropy. The corresponding July passages are on pp. 395–396 and 406–409.\nThe second identity expresses the §12 balance for one draw of the pair. ",
+      "end_line": 27,
+      "kind": "theorem",
+      "line": 16,
+      "module": "SC02Equivocation",
+      "name": "ShannonCaseStudy.equivocationIdentitiesBits",
+      "type": "∀ {Ω : Type u} {A : Type v} {B : Type w} [inst : Fintype A] [inst_1 : Fintype B] (p : PMF Ω) (X : Ω → A)\n  (Y : Ω → B),\n  LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.jointEntropyOf p X Y) =\n      LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.entropyOf p Y) +\n        LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.condEntropyOf p X Y) ∧\n    LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.mutualInfoOf p X Y) =\n      LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.entropyOf p X) -\n        LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.condEntropyOf p X Y)",
+      "universes": [
+        "u",
+        "v",
+        "w"
+      ]
+    },
+    {
+      "documentation": "Receiving `true` has probability zero, so its weighted contribution vanishes. ",
+      "end_line": 38,
+      "kind": "theorem",
+      "line": 32,
+      "module": "SC02EquivocationExample",
+      "name": "ShannonCaseStudy.Checks.unusedTrueContribution",
+      "type": "(LeanInfoTheory.Shannon.sndMarginal\n        (PMF.map (fun b => (id b, Function.const Bool false b)) (PMF.uniformOfFintype Bool)))\n      true =\n    0 ∧\n  ((LeanInfoTheory.Shannon.sndMarginal\n            (PMF.map (fun b => (id b, Function.const Bool false b)) (PMF.uniformOfFintype Bool)))\n          true).toReal *\n      LeanInfoTheory.Shannon.condEntropyFstGivenSnd\n        (PMF.map (fun b => (id b, Function.const Bool false b)) (PMF.uniformOfFintype Bool)) true =\n    0",
+      "universes": []
+    },
+    {
+      "documentation": "Given the constant observation the sent bit has one bit of uncertainty.\nGiven the sent bit the observation has zero bits of uncertainty. ",
+      "end_line": 69,
+      "kind": "theorem",
+      "line": 59,
+      "module": "SC02EquivocationExample",
+      "name": "ShannonCaseStudy.Checks.fairBitConditionalBits",
+      "type": "LeanInfoTheory.Shannon.natsToBits\n      (LeanInfoTheory.Shannon.condEntropyOf (PMF.uniformOfFintype Bool) id (Function.const Bool false)) =\n    1 ∧\n  LeanInfoTheory.Shannon.natsToBits\n      (LeanInfoTheory.Shannon.condEntropyOf (PMF.uniformOfFintype Bool) (Function.const Bool false) id) =\n    0",
+      "universes": []
+    },
+    {
+      "documentation": "The finite-block estimate in the second proof of Shannon's Theorem 9\n(corrected p. 17, July pp. 402–403). For any law on length-`n` words, one\nprefix code on its support realizes the rounded binary lengths. Its mean\nin bits per source symbol lies within `1 / n` of the block entropy per symbol.\nThe Kraft construction realizes the lengths without fixing the bit strings. ",
+      "end_line": 25,
+      "kind": "theorem",
+      "line": 14,
+      "module": "SC03PrefixEstimate",
+      "name": "ShannonCaseStudy.roundedPrefixLengthPerSymbol",
+      "type": "∀ {A : Type u} [inst : Fintype A] (n : ℕ),\n  0 < n →\n    ∀ (P : PMF (Fin n → A)),\n      ∃ c,\n        LeanInfoTheory.Shannon.IsBinaryPrefixCode c ∧\n          (∀ (w : ↥P.supportFinset), (c w).length = ⌈-Real.logb 2 (P ↑w).toReal⌉₊) ∧\n            LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.entropy P) / ↑n ≤\n                LeanInfoTheory.Shannon.expectedCodewordLength P c / ↑n ∧\n              LeanInfoTheory.Shannon.expectedCodewordLength P c / ↑n <\n                LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.entropy P) / ↑n + 1 / ↑n",
+      "universes": [
+        "u"
+      ]
+    },
+    {
+      "documentation": "A minimizing binary prefix code attains the per-symbol bounds for an\narbitrary block law. Its upper bound follows by comparison with the code\nrealizing Shannon's rounded lengths. ",
+      "end_line": 44,
+      "kind": "theorem",
+      "line": 30,
+      "module": "SC03PrefixEstimate",
+      "name": "ShannonCaseStudy.optimalPrefixLengthPerSymbol",
+      "type": "∀ {A : Type u} [inst : Fintype A] (n : ℕ),\n  0 < n →\n    ∀ (P : PMF (Fin n → A)),\n      (∃ d,\n          LeanInfoTheory.Shannon.IsBinaryPrefixCode d ∧\n            LeanInfoTheory.Shannon.expectedCodewordLength P d =\n              LeanInfoTheory.Shannon.optimalPrefixLength P) ∧\n        LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.entropy P) / ↑n ≤\n            LeanInfoTheory.Shannon.optimalPrefixLength P / ↑n ∧\n          LeanInfoTheory.Shannon.optimalPrefixLength P / ↑n <\n            LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.entropy P) / ↑n + 1 / ↑n",
+      "universes": [
+        "u"
+      ]
+    },
+    {
+      "documentation": "Repeating a fair bit creates two equiprobable constant words. Their rounded\ncode and an optimal code each cost one binary digit per block of two symbols. ",
+      "end_line": 81,
+      "kind": "theorem",
+      "line": 47,
+      "module": "SC03PrefixExamples",
+      "name": "ShannonCaseStudy.Checks.repeatedBitPrefixRates",
+      "type": "(∀ (w : Fin 2 → Bool), w ∈ ShannonCaseStudy.Checks.repeatedBit.supportFinset ↔ ∃ b, (fun x => b) = w) ∧\n  (∀ (b : Bool), (ShannonCaseStudy.Checks.repeatedBit fun x => b).toReal = 1 / 2) ∧\n    ∃ c,\n      LeanInfoTheory.Shannon.IsBinaryPrefixCode c ∧\n        (∀ (w : ↥ShannonCaseStudy.Checks.repeatedBit.supportFinset), (c w).length = 1) ∧\n          LeanInfoTheory.Shannon.natsToBits\n                (LeanInfoTheory.Shannon.entropy ShannonCaseStudy.Checks.repeatedBit) =\n              1 ∧\n            LeanInfoTheory.Shannon.expectedCodewordLength ShannonCaseStudy.Checks.repeatedBit c = 1 ∧\n              LeanInfoTheory.Shannon.optimalPrefixLength ShannonCaseStudy.Checks.repeatedBit = 1 ∧\n                LeanInfoTheory.Shannon.natsToBits\n                        (LeanInfoTheory.Shannon.entropy ShannonCaseStudy.Checks.repeatedBit) /\n                      2 =\n                    1 / 2 ∧\n                  LeanInfoTheory.Shannon.expectedCodewordLength ShannonCaseStudy.Checks.repeatedBit c / 2 =\n                      1 / 2 ∧\n                    LeanInfoTheory.Shannon.optimalPrefixLength ShannonCaseStudy.Checks.repeatedBit / 2 = 1 / 2",
+      "universes": []
+    },
+    {
+      "documentation": "The released biased Boolean law, transported to one-coordinate source words. ",
+      "end_line": 85,
+      "kind": "def",
+      "line": 84,
+      "module": "SC03PrefixExamples",
+      "name": "ShannonCaseStudy.Checks.biasedOneBitBlock",
+      "type": "PMF (Fin 1 → Bool)",
+      "universes": []
+    },
+    {
+      "documentation": "At blocklength one, the rounded binary lengths cost a quarter bit more than the minimum. ",
+      "end_line": 183,
+      "kind": "theorem",
+      "line": 154,
+      "module": "SC03PrefixExamples",
+      "name": "ShannonCaseStudy.Checks.biasedOneBlockPrefixCosts",
+      "type": "(∀ (w : Fin 1 → Bool),\n    (ShannonCaseStudy.Checks.biasedOneBitBlock w).toReal = if w 0 = true then 3 / 4 else 1 / 4) ∧\n  (∀ (w : Fin 1 → Bool), w ∈ ShannonCaseStudy.Checks.biasedOneBitBlock.supportFinset) ∧\n    ∃ c,\n      LeanInfoTheory.Shannon.IsBinaryPrefixCode c ∧\n        (∀ (w : ↥ShannonCaseStudy.Checks.biasedOneBitBlock.supportFinset),\n            (c w).length = if ↑w 0 = true then 1 else 2) ∧\n          LeanInfoTheory.Shannon.expectedCodewordLength ShannonCaseStudy.Checks.biasedOneBitBlock c = 5 / 4 ∧\n            LeanInfoTheory.Shannon.optimalPrefixLength ShannonCaseStudy.Checks.biasedOneBitBlock = 1 ∧\n              LeanInfoTheory.Shannon.optimalPrefixLength ShannonCaseStudy.Checks.biasedOneBitBlock <\n                LeanInfoTheory.Shannon.expectedCodewordLength ShannonCaseStudy.Checks.biasedOneBitBlock c",
+      "universes": []
+    },
+    {
+      "documentation": "For a point mass the rounded encoder sends the sole supported word to the\nempty list. With the block count known, the rounded and optimal costs are zero. ",
+      "end_line": 208,
+      "kind": "theorem",
+      "line": 187,
+      "module": "SC03PrefixExamples",
+      "name": "ShannonCaseStudy.Checks.pureBlockPrefixCosts",
+      "type": "∀ {A : Type u_1} [inst : Fintype A] (n : ℕ),\n  0 < n →\n    ∀ (w : Fin n → A),\n      have P := PMF.pure w;\n      (∀ (v : Fin n → A), v ∈ P.supportFinset ↔ v = w) ∧\n        ∃ c,\n          LeanInfoTheory.Shannon.IsBinaryPrefixCode c ∧\n            (∀ (a : ↥P.supportFinset), c a = []) ∧\n              LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.entropy P) = 0 ∧\n                LeanInfoTheory.Shannon.expectedCodewordLength P c = 0 ∧\n                  LeanInfoTheory.Shannon.optimalPrefixLength P = 0",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "Total probability carried by a finite set of words, in real coordinates. ",
+      "end_line": 16,
+      "kind": "def",
+      "line": 16,
+      "module": "SC04CoverCount",
+      "name": "ShannonCaseStudy.coverMass",
+      "type": "{W : Type u_1} → [Fintype W] → PMF W → Finset W → ℝ",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "The sum of the atom masses is the probability assigned to the same set. ",
+      "end_line": 24,
+      "kind": "theorem",
+      "line": 21,
+      "module": "SC04CoverCount",
+      "name": "ShannonCaseStudy.coverMass_eq_toOuterMeasure",
+      "type": "∀ {W : Type u_1} [inst : Fintype W] (P : PMF W) (S : Finset W),\n  ShannonCaseStudy.coverMass P S = (P.toOuterMeasure ↑S).toReal",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "Minimum number of distinct words needed to cover at least the prescribed mass. ",
+      "end_line": 33,
+      "kind": "def",
+      "line": 31,
+      "module": "SC04CoverCount",
+      "name": "ShannonCaseStudy.minCoverCount",
+      "type": "{W : Type u_1} → [Fintype W] → PMF W → ↑(Set.Ioo 0 1) → ℕ",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "Positive mass needs a nonempty cover, and the least size is achieved. ",
+      "end_line": 47,
+      "kind": "theorem",
+      "line": 36,
+      "module": "SC04CoverCount",
+      "name": "ShannonCaseStudy.minCoverCount_spec",
+      "type": "∀ {W : Type u_1} [inst : Fintype W] (P : PMF W) (q : ↑(Set.Ioo 0 1)),\n  0 < ShannonCaseStudy.minCoverCount P q ∧\n    (∃ S, S.card = ShannonCaseStudy.minCoverCount P q ∧ ↑q ≤ ShannonCaseStudy.coverMass P S) ∧\n      ∀ (S : Finset W), ↑q ≤ ShannonCaseStudy.coverMass P S → ShannonCaseStudy.minCoverCount P q ≤ S.card",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "The words in the first `k` positions of a finite enumeration. ",
+      "end_line": 51,
+      "kind": "def",
+      "line": 50,
+      "module": "SC04CoverCount",
+      "name": "ShannonCaseStudy.prefixWords",
+      "type": "{W : Type u_1} → [inst : Fintype W] → Fin (Fintype.card W) ≃ W → ℕ → Finset W",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "Some enumeration lists the words in nonincreasing order of probability. ",
+      "end_line": 58,
+      "kind": "theorem",
+      "line": 54,
+      "module": "SC04CoverCount",
+      "name": "ShannonCaseStudy.exists_massOrder",
+      "type": "∀ {W : Type u_1} [inst : Fintype W] (P : PMF W), ∃ e, Antitone fun i => (P (e i)).toReal",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "The probability of a prefix is the cumulative sum of the masses at its ranks. ",
+      "end_line": 77,
+      "kind": "theorem",
+      "line": 73,
+      "module": "SC04CoverCount",
+      "name": "ShannonCaseStudy.coverMass_prefixWords",
+      "type": "∀ {W : Type u_1} [inst : Fintype W] (P : PMF W) (e : Fin (Fintype.card W) ≃ W) (k : ℕ)\n  (hk : k ≤ Fintype.card W),\n  ShannonCaseStudy.coverMass P (ShannonCaseStudy.prefixWords e k) = ∑ i, (P (e (Fin.castLE hk i))).toReal",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "Every descending prefix attains the largest mass among sets of the same size. ",
+      "end_line": 103,
+      "kind": "theorem",
+      "line": 80,
+      "module": "SC04CoverCount",
+      "name": "ShannonCaseStudy.prefixMass_max",
+      "type": "∀ {W : Type u_1} [inst : Fintype W] (P : PMF W) (e : Fin (Fintype.card W) ≃ W),\n  (Antitone fun i => (P (e i)).toReal) →\n    ∀ k ≤ Fintype.card W,\n      (ShannonCaseStudy.prefixWords e k).card = k ∧\n        ∀ (S : Finset W),\n          S.card = k →\n            ShannonCaseStudy.coverMass P S ≤ ShannonCaseStudy.coverMass P (ShannonCaseStudy.prefixWords e k)",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "Number of words examined up to the first cumulative mass at least `q` in this order. ",
+      "end_line": 117,
+      "kind": "def",
+      "line": 114,
+      "module": "SC04CoverCount",
+      "name": "ShannonCaseStudy.firstCoverCount",
+      "type": "{W : Type u_1} → [inst : Fintype W] → PMF W → Fin (Fintype.card W) ≃ W → ↑(Set.Ioo 0 1) → ℕ",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "In every enumeration the crossing prefix qualifies and all its predecessors fall short. ",
+      "end_line": 128,
+      "kind": "theorem",
+      "line": 120,
+      "module": "SC04CoverCount",
+      "name": "ShannonCaseStudy.firstCoverCount_spec",
+      "type": "∀ {W : Type u_1} [inst : Fintype W] (P : PMF W) (e : Fin (Fintype.card W) ≃ W) (q : ↑(Set.Ioo 0 1)),\n  have k := ShannonCaseStudy.firstCoverCount P e q;\n  k ≤ Fintype.card W ∧\n    ↑q ≤ ShannonCaseStudy.coverMass P (ShannonCaseStudy.prefixWords e k) ∧\n      ∀ j < k, ShannonCaseStudy.coverMass P (ShannonCaseStudy.prefixWords e j) < ↑q",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "In any descending order the first crossing is an attained minimum over all covers. ",
+      "end_line": 141,
+      "kind": "theorem",
+      "line": 131,
+      "module": "SC04CoverCount",
+      "name": "ShannonCaseStudy.firstCoverCount_eq_minCoverCount",
+      "type": "∀ {W : Type u_1} [inst : Fintype W] (P : PMF W) (e : Fin (Fintype.card W) ≃ W),\n  (Antitone fun i => (P (e i)).toReal) →\n    ∀ (q : ↑(Set.Ioo 0 1)), ShannonCaseStudy.firstCoverCount P e q = ShannonCaseStudy.minCoverCount P q",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "At every sufficiently large length the exceptional class has mass less\nthan `ε`. Each remaining word has positive probability, and its negative log\nprobability per symbol differs from the source entropy by less than `δ`. ",
+      "end_line": 56,
+      "kind": "theorem",
+      "line": 40,
+      "module": "SC04TypicalSequences",
+      "name": "ShannonCaseStudy.iidTwoClasses",
+      "type": "∀ {A : Type u} [inst : Fintype A] (p : PMF A) (ε δ : ℝ),\n  0 < ε →\n    0 < δ →\n      ∃ N₀,\n        0 < N₀ ∧\n          ∀ n ≥ N₀,\n            ∃ B,\n              ShannonCaseStudy.coverMass (p.iid n) B < ε ∧\n                ∀ w ∉ B,\n                  0 < ((p.iid n) w).toReal ∧\n                    |-Real.log ((p.iid n) w).toReal / ↑n - LeanInfoTheory.Shannon.entropy p| < δ",
+      "universes": [
+        "u"
+      ]
+    },
+    {
+      "documentation": "Eventually the supported typical words cover the threshold and fit within\nthe upper entropy bound. At the same lengths every qualifying cover satisfies\nthe lower cardinality bound. ",
+      "end_line": 99,
+      "kind": "theorem",
+      "line": 61,
+      "module": "SC04TypicalSequences",
+      "name": "ShannonCaseStudy.iidCoverBounds",
+      "type": "∀ {A : Type u} [inst : Fintype A] (p : PMF A) (q : ↑(Set.Ioo 0 1)) (δ : ℝ),\n  0 < δ →\n    ∀ᶠ (n : ℕ) in Filter.atTop,\n      have P := p.iid n;\n      have T := LeanInfoTheory.Shannon.weakTypicalSet p n δ;\n      ↑q ≤ ShannonCaseStudy.coverMass P T ∧\n        ↑T.card ≤ Real.exp (↑n * (LeanInfoTheory.Shannon.entropy p + δ)) ∧\n          ∀ (S : Finset (Fin n → A)),\n            ↑q ≤ ShannonCaseStudy.coverMass P S →\n              ↑q / 2 * Real.exp (↑n * (LeanInfoTheory.Shannon.entropy p - δ)) ≤ ↑S.card",
+      "universes": [
+        "u"
+      ]
+    },
+    {
+      "documentation": "At each fixed interior probability threshold the normalized log of the\nminimum covering count tends to the one-letter entropy in nats. ",
+      "end_line": 129,
+      "kind": "theorem",
+      "line": 103,
+      "module": "SC04TypicalSequences",
+      "name": "ShannonCaseStudy.tendsto_minCoverRate",
+      "type": "∀ {A : Type u} [inst : Fintype A] (p : PMF A) (q : ↑(Set.Ioo 0 1)),\n  Filter.Tendsto (fun n => LeanInfoTheory.Shannon.codeRate n (ShannonCaseStudy.minCoverCount (p.iid n) q))\n    Filter.atTop (nhds (LeanInfoTheory.Shannon.entropy p))",
+      "universes": [
+        "u"
+      ]
+    },
+    {
+      "documentation": "Shannon’s descending cumulative crossing has the same fixed-threshold\nlimit for every family of tie orderings. ",
+      "end_line": 139,
+      "kind": "theorem",
+      "line": 133,
+      "module": "SC04TypicalSequences",
+      "name": "ShannonCaseStudy.tendsto_firstCoverRate",
+      "type": "∀ {A : Type u} [inst : Fintype A] (p : PMF A) (q : ↑(Set.Ioo 0 1))\n  (e : (n : ℕ) → Fin (Fintype.card (Fin n → A)) ≃ (Fin n → A)),\n  (∀ (n : ℕ), Antitone fun i => ((p.iid n) ((e n) i)).toReal) →\n    Filter.Tendsto\n      (fun n => LeanInfoTheory.Shannon.codeRate n (ShannonCaseStudy.firstCoverCount (p.iid n) (e n) q))\n      Filter.atTop (nhds (LeanInfoTheory.Shannon.entropy p))",
+      "universes": [
+        "u"
+      ]
+    },
+    {
+      "documentation": "Order the two one-bit words with the specified bit first. ",
+      "end_line": 16,
+      "kind": "def",
+      "line": 13,
+      "module": "SC04CoverExamples",
+      "name": "ShannonCaseStudy.Checks.biasedWordOrder",
+      "type": "Bool → Fin (Fintype.card (Fin 1 → Bool)) ≃ (Fin 1 → Bool)",
+      "universes": []
+    },
+    {
+      "documentation": "At threshold two thirds the heavy-first order attains the minimum of one word.\nThe light-first order crosses at two. Each assertion refers to the same block law. ",
+      "end_line": 77,
+      "kind": "theorem",
+      "line": 20,
+      "module": "SC04CoverExamples",
+      "name": "ShannonCaseStudy.Checks.biasedCoverOvershoot",
+      "type": "have P := ShannonCaseStudy.Checks.biasedOneBitBlock;\nhave q :=\n  ⟨2 / 3,\n    ⟨Mathlib.Meta.NormNum.isNNRat_lt_true\n        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))\n        (Mathlib.Meta.NormNum.isNNRat_div\n          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)\n            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))\n            (Mathlib.Meta.NormNum.isNNRat_inv_pos\n              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3))))\n            (Eq.refl (Nat.mul 2 1)) (Eq.refl 3)))\n        (Eq.refl true),\n      Mathlib.Meta.NormNum.isNNRat_lt_true\n        (Mathlib.Meta.NormNum.isNNRat_div\n          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)\n            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))\n            (Mathlib.Meta.NormNum.isNNRat_inv_pos\n              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3))))\n            (Eq.refl (Nat.mul 2 1)) (Eq.refl 3)))\n        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))\n        (Eq.refl true)⟩⟩;\n(∀ (first : Bool),\n    ShannonCaseStudy.coverMass P\n          (ShannonCaseStudy.prefixWords (ShannonCaseStudy.Checks.biasedWordOrder first) 0) =\n        0 ∧\n      (ShannonCaseStudy.coverMass P\n            (ShannonCaseStudy.prefixWords (ShannonCaseStudy.Checks.biasedWordOrder first) 1) =\n          if first = true then 3 / 4 else 1 / 4) ∧\n        ShannonCaseStudy.coverMass P\n            (ShannonCaseStudy.prefixWords (ShannonCaseStudy.Checks.biasedWordOrder first) 2) =\n          1) ∧\n  ShannonCaseStudy.firstCoverCount P (ShannonCaseStudy.Checks.biasedWordOrder true) q = 1 ∧\n    ShannonCaseStudy.firstCoverCount P (ShannonCaseStudy.Checks.biasedWordOrder false) q = 2 ∧\n      ShannonCaseStudy.minCoverCount P q = 1",
+      "universes": []
+    },
+    {
+      "documentation": "A deterministic iid law gives the constant word mass one at every blocklength. ",
+      "end_line": 88,
+      "kind": "theorem",
+      "line": 80,
+      "module": "SC04CoverExamples",
+      "name": "ShannonCaseStudy.Checks.pureIidCoverCount",
+      "type": "∀ {A : Type u_1} [inst : Fintype A] (a : A) (n : ℕ) (q : ↑(Set.Ioo 0 1)),\n  ShannonCaseStudy.minCoverCount ((PMF.pure a).iid n) q = 1",
+      "universes": [
+        "u_1"
+      ]
+    },
+    {
+      "documentation": "Each length-`n` word has one of the `2^n` equal shares of the fair-bit mass. ",
+      "end_line": 94,
+      "kind": "theorem",
+      "line": 91,
+      "module": "SC04CoverExamples",
+      "name": "ShannonCaseStudy.Checks.fairBitWordMass",
+      "type": "∀ (n : ℕ) (w : Fin n → Bool), (((PMF.uniformOfFintype Bool).iid n) w).toReal = 1 / 2 ^ n",
+      "universes": []
+    },
+    {
+      "documentation": "The inclusive mass threshold rounds the required number of fair-bit words upward. ",
+      "end_line": 113,
+      "kind": "theorem",
+      "line": 97,
+      "module": "SC04CoverExamples",
+      "name": "ShannonCaseStudy.Checks.fairBitIidCoverCount",
+      "type": "∀ (n : ℕ) (q : ↑(Set.Ioo 0 1)),\n  ShannonCaseStudy.minCoverCount ((PMF.uniformOfFintype Bool).iid n) q = ⌈↑q * 2 ^ n⌉₊",
+      "universes": []
+    },
+    {
+      "documentation": "Each input splits its mass equally between its horizontal and cyclic successor edges. ",
+      "end_line": 21,
+      "kind": "def",
+      "line": 19,
+      "module": "SC05Figure12aChannel",
+      "name": "ShannonCaseStudy.Figure12a.channel",
+      "type": "Fin 4 → PMF (Fin 4)",
+      "universes": []
+    },
+    {
+      "documentation": "All four output probabilities of any row, including the two absent edges. ",
+      "end_line": 25,
+      "kind": "theorem",
+      "line": 24,
+      "module": "SC05Figure12aChannel",
+      "name": "ShannonCaseStudy.Figure12a.channel_apply",
+      "type": "∀ (x y : Fin 4), (ShannonCaseStudy.Figure12a.channel x) y = if y = x ∨ y = x + 1 then 2⁻¹ else 0",
+      "universes": []
+    },
+    {
+      "documentation": "Every row has total mass one. ",
+      "end_line": 29,
+      "kind": "theorem",
+      "line": 28,
+      "module": "SC05Figure12aChannel",
+      "name": "ShannonCaseStudy.Figure12a.row_sum",
+      "type": "∀ (x : Fin 4), ∑ y, (ShannonCaseStudy.Figure12a.channel x) y = 1",
+      "universes": []
+    },
+    {
+      "documentation": "Each row has entropy `log 2` in nats. ",
+      "end_line": 46,
+      "kind": "theorem",
+      "line": 32,
+      "module": "SC05Figure12aChannel",
+      "name": "ShannonCaseStudy.Figure12a.row_entropy",
+      "type": "∀ (x : Fin 4), LeanInfoTheory.Shannon.entropy (ShannonCaseStudy.Figure12a.channel x) = Real.log 2",
+      "universes": []
+    },
+    {
+      "documentation": "For every prior the channel subtracts exactly one bit's worth of row entropy, in nats. ",
+      "end_line": 53,
+      "kind": "theorem",
+      "line": 49,
+      "module": "SC05Figure12aChannel",
+      "name": "ShannonCaseStudy.Figure12a.mutualInfo_eq_outputEntropy_sub_log_two",
+      "type": "∀ (p : PMF (Fin 4)),\n  LeanInfoTheory.Shannon.mutualInfo (p.channelJoint ShannonCaseStudy.Figure12a.channel) =\n    LeanInfoTheory.Shannon.entropy (p.bind ShannonCaseStudy.Figure12a.channel) - Real.log 2",
+      "universes": []
+    },
+    {
+      "documentation": "Swapping the input-output joint puts the unknown output first. Inputs of mass zero\ncontribute zero to the weighted row entropy. ",
+      "end_line": 67,
+      "kind": "theorem",
+      "line": 59,
+      "module": "SC05Figure12aChannel",
+      "name": "ShannonCaseStudy.Figure12a.condEntropyBits",
+      "type": "∀ (p : PMF (Fin 4)),\n  LeanInfoTheory.Shannon.natsToBits\n      (LeanInfoTheory.Shannon.condEntropy\n        (PMF.map Prod.swap (p.channelJoint ShannonCaseStudy.Figure12a.channel))) =\n    1",
+      "universes": []
+    },
+    {
+      "documentation": "A four-symbol output carries at most two bits of entropy per channel use. ",
+      "end_line": 78,
+      "kind": "theorem",
+      "line": 76,
+      "module": "SC05Figure12aChannel",
+      "name": "ShannonCaseStudy.Figure12a.outputEntropyBits_le",
+      "type": "∀ (p : PMF (Fin 4)),\n  LeanInfoTheory.Shannon.natsToBits\n      (LeanInfoTheory.Shannon.entropy (p.bind ShannonCaseStudy.Figure12a.channel)) ≤\n    2",
+      "universes": []
+    },
+    {
+      "documentation": "The one-use mutual information is at most `log 2` nats. ",
+      "end_line": 84,
+      "kind": "theorem",
+      "line": 81,
+      "module": "SC05Figure12aChannel",
+      "name": "ShannonCaseStudy.Figure12a.mutualInfo_le_log_two",
+      "type": "∀ (p : PMF (Fin 4)),\n  LeanInfoTheory.Shannon.mutualInfo (p.channelJoint ShannonCaseStudy.Figure12a.channel) ≤ Real.log 2",
+      "universes": []
+    },
+    {
+      "documentation": "Every input prior gives at most one bit of mutual information per channel use. ",
+      "end_line": 89,
+      "kind": "theorem",
+      "line": 87,
+      "module": "SC05Figure12aChannel",
+      "name": "ShannonCaseStudy.Figure12a.mutualInfoBits_le",
+      "type": "∀ (p : PMF (Fin 4)),\n  LeanInfoTheory.Shannon.natsToBits\n      (LeanInfoTheory.Shannon.mutualInfo (p.channelJoint ShannonCaseStudy.Figure12a.channel)) ≤\n    1",
+      "universes": []
+    },
+    {
+      "documentation": "Equal mass on the first and third inputs in the top-to-bottom figure order. ",
+      "end_line": 19,
+      "kind": "def",
+      "line": 17,
+      "module": "SC05Figure12aCapacity",
+      "name": "ShannonCaseStudy.Figure12a.firstThird",
+      "type": "PMF (Fin 4)",
+      "universes": []
+    },
+    {
+      "documentation": "The input masses are one half, zero, one half and zero, respectively. ",
+      "end_line": 23,
+      "kind": "theorem",
+      "line": 22,
+      "module": "SC05Figure12aCapacity",
+      "name": "ShannonCaseStudy.Figure12a.firstThird_apply",
+      "type": "∀ (x : Fin 4), ShannonCaseStudy.Figure12a.firstThird x = if x = 0 ∨ x = 2 then 2⁻¹ else 0",
+      "universes": []
+    },
+    {
+      "documentation": "Each output receives half of the mass from each of two equiprobable inputs. ",
+      "end_line": 31,
+      "kind": "theorem",
+      "line": 26,
+      "module": "SC05Figure12aCapacity",
+      "name": "ShannonCaseStudy.Figure12a.uniform_output",
+      "type": "(PMF.uniformOfFintype (Fin 4)).bind ShannonCaseStudy.Figure12a.channel = PMF.uniformOfFintype (Fin 4)",
+      "universes": []
+    },
+    {
+      "documentation": "Each output receives half the mass of exactly one of the two active inputs. ",
+      "end_line": 43,
+      "kind": "theorem",
+      "line": 34,
+      "module": "SC05Figure12aCapacity",
+      "name": "ShannonCaseStudy.Figure12a.firstThird_output",
+      "type": "ShannonCaseStudy.Figure12a.firstThird.bind ShannonCaseStudy.Figure12a.channel = PMF.uniformOfFintype (Fin 4)",
+      "universes": []
+    },
+    {
+      "documentation": "The supremum over all input PMFs is exactly `log 2` nats per use. ",
+      "end_line": 65,
+      "kind": "theorem",
+      "line": 62,
+      "module": "SC05Figure12aCapacity",
+      "name": "ShannonCaseStudy.Figure12a.capacity_nats",
+      "type": "LeanInfoTheory.Shannon.channelCapacity ShannonCaseStudy.Figure12a.channel = Real.log 2",
+      "universes": []
+    },
+    {
+      "documentation": "Figure 12a has capacity one bit per channel use. ",
+      "end_line": 70,
+      "kind": "theorem",
+      "line": 68,
+      "module": "SC05Figure12aCapacity",
+      "name": "ShannonCaseStudy.Figure12a.capacity_bits",
+      "type": "LeanInfoTheory.Shannon.natsToBits\n    (LeanInfoTheory.Shannon.channelCapacity ShannonCaseStudy.Figure12a.channel) =\n  1",
+      "universes": []
+    },
+    {
+      "documentation": "The uniform input attains capacity at one bit per channel use. ",
+      "end_line": 77,
+      "kind": "theorem",
+      "line": 73,
+      "module": "SC05Figure12aCapacity",
+      "name": "ShannonCaseStudy.Figure12a.uniform_attains",
+      "type": "LeanInfoTheory.Shannon.mutualInfo\n      ((PMF.uniformOfFintype (Fin 4)).channelJoint ShannonCaseStudy.Figure12a.channel) =\n    LeanInfoTheory.Shannon.channelCapacity ShannonCaseStudy.Figure12a.channel ∧\n  LeanInfoTheory.Shannon.natsToBits\n      (LeanInfoTheory.Shannon.mutualInfo\n        ((PMF.uniformOfFintype (Fin 4)).channelJoint ShannonCaseStudy.Figure12a.channel)) =\n    1",
+      "universes": []
+    },
+    {
+      "documentation": "The equal first-and-third mixture attains the same one bit per channel use. ",
+      "end_line": 84,
+      "kind": "theorem",
+      "line": 80,
+      "module": "SC05Figure12aCapacity",
+      "name": "ShannonCaseStudy.Figure12a.firstThird_attains",
+      "type": "LeanInfoTheory.Shannon.mutualInfo\n      (ShannonCaseStudy.Figure12a.firstThird.channelJoint ShannonCaseStudy.Figure12a.channel) =\n    LeanInfoTheory.Shannon.channelCapacity ShannonCaseStudy.Figure12a.channel ∧\n  LeanInfoTheory.Shannon.natsToBits\n      (LeanInfoTheory.Shannon.mutualInfo\n        (ShannonCaseStudy.Figure12a.firstThird.channelJoint ShannonCaseStudy.Figure12a.channel)) =\n    1",
+      "universes": []
+    },
+    {
+      "documentation": "Rows are inputs and columns are outputs, both in top-to-bottom figure order. ",
+      "end_line": 21,
+      "kind": "theorem",
+      "line": 14,
+      "module": "SC05Figure12aChecks",
+      "name": "ShannonCaseStudy.Checks.figure12aMatrix",
+      "type": "(fun x y => (ShannonCaseStudy.Figure12a.channel x) y) =\n  ![![2⁻¹, 2⁻¹, 0, 0], ![0, 2⁻¹, 2⁻¹, 0], ![0, 0, 2⁻¹, 2⁻¹], ![2⁻¹, 0, 0, 2⁻¹]]",
+      "universes": []
+    },
+    {
+      "documentation": "For a fixed bottom input the output is uncertain by one bit, and the input is known. ",
+      "end_line": 49,
+      "kind": "theorem",
+      "line": 29,
+      "module": "SC05Figure12aChecks",
+      "name": "ShannonCaseStudy.Checks.figure12aBottomInput",
+      "type": "have p := PMF.pure 3;\nhave J := p.channelJoint ShannonCaseStudy.Figure12a.channel;\n(fun y => (p.bind ShannonCaseStudy.Figure12a.channel) y) = ![2⁻¹, 0, 0, 2⁻¹] ∧\n  LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.condEntropy (PMF.map Prod.swap J)) = 1 ∧\n    LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.condEntropy J) = 0 ∧\n      LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.mutualInfo J) = 0",
+      "universes": []
+    },
+    {
+      "documentation": "Equal weights on the first two inputs give half a bit per use. ",
+      "end_line": 137,
+      "kind": "theorem",
+      "line": 86,
+      "module": "SC05Figure12aChecks",
+      "name": "ShannonCaseStudy.Checks.figure12aAdjacentInputs",
+      "type": "∃ p,\n  (fun x => p x) = ![2⁻¹, 2⁻¹, 0, 0] ∧\n    (fun y => (p.bind ShannonCaseStudy.Figure12a.channel) y) = ![4⁻¹, 2⁻¹, 4⁻¹, 0] ∧\n      LeanInfoTheory.Shannon.natsToBits\n            (LeanInfoTheory.Shannon.entropy (p.bind ShannonCaseStudy.Figure12a.channel)) =\n          3 / 2 ∧\n        LeanInfoTheory.Shannon.natsToBits\n            (LeanInfoTheory.Shannon.mutualInfo (p.channelJoint ShannonCaseStudy.Figure12a.channel)) =\n          1 / 2",
+      "universes": []
+    },
+    {
+      "documentation": "Expected fraction of source coordinates decoded incorrectly. At length\nzero the empty block contributes zero by total real division. ",
+      "end_line": 28,
+      "kind": "def",
+      "line": 23,
+      "module": "SC06SourceTransmission",
+      "name": "ShannonCaseStudy.Theorem11.expectedSymbolErrorFraction",
+      "type": "{S : Type u} →\n  {X : Type v} →\n    {Y : Type w} →\n      [Fintype S] →\n        [Fintype Y] →\n          PMF S → (X → PMF Y) → (n : ℕ) → ((Fin n → S) → Fin n → X) → ((Fin n → Y) → Fin n → S) → ℝ",
+      "universes": [
+        "u",
+        "v",
+        "w"
+      ]
+    },
+    {
+      "documentation": "For each positive blocklength, the expected fraction of wrong symbols\nlies between zero and the probability that the decoded block is wrong. ",
+      "end_line": 51,
+      "kind": "theorem",
+      "line": 32,
+      "module": "SC06SourceTransmission",
+      "name": "ShannonCaseStudy.Theorem11.expectedSymbolErrorFraction_bounds",
+      "type": "∀ {S : Type u} {X : Type v} {Y : Type w} [inst : Fintype S] [inst_1 : Fintype Y] (p : PMF S) (W : X → PMF Y)\n  (n : ℕ) (e : (Fin n → S) → Fin n → X) (d : (Fin n → Y) → Fin n → S),\n  0 < n →\n    0 ≤ ShannonCaseStudy.Theorem11.expectedSymbolErrorFraction p W n e d ∧\n      ShannonCaseStudy.Theorem11.expectedSymbolErrorFraction p W n e d ≤\n        LeanInfoTheory.Shannon.sourceChannelErrorProbability p W n e d",
+      "universes": [
+        "u",
+        "v",
+        "w"
+      ]
+    },
+    {
+      "documentation": "A length-zero source word is recovered by every decoder, and its expected\nsymbol-error fraction is zero. ",
+      "end_line": 64,
+      "kind": "theorem",
+      "line": 55,
+      "module": "SC06SourceTransmission",
+      "name": "ShannonCaseStudy.Theorem11.errors_at_zero",
+      "type": "∀ {S : Type u} {X : Type v} {Y : Type w} [inst : Fintype S] [inst_1 : Fintype Y] (p : PMF S) (W : X → PMF Y)\n  (e : (Fin 0 → S) → Fin 0 → X) (d : (Fin 0 → Y) → Fin 0 → S),\n  LeanInfoTheory.Shannon.sourceChannelErrorProbability p W 0 e d = 0 ∧\n    ShannonCaseStudy.Theorem11.expectedSymbolErrorFraction p W 0 e d = 0",
+      "universes": [
+        "u",
+        "v",
+        "w"
+      ]
+    },
+    {
+      "documentation": "At strict rate, one deterministic family has vanishing block error and\nvanishing expected symbol-error fraction as the blocklength tends to infinity. ",
+      "end_line": 78,
+      "kind": "theorem",
+      "line": 68,
+      "module": "SC06SourceTransmission",
+      "name": "ShannonCaseStudy.Theorem11.exists_codes_tendsto_block_and_symbol_error",
+      "type": "∀ {S : Type u} {X : Type v} {Y : Type w} [inst : Fintype S] [inst_1 : Fintype Y] [inst_2 : Fintype X]\n  [inst_3 : Nonempty X] (p : PMF S) (W : X → PMF Y),\n  LeanInfoTheory.Shannon.entropy p < LeanInfoTheory.Shannon.channelCapacity W →\n    ∃ E D,\n      Filter.Tendsto (fun n => LeanInfoTheory.Shannon.sourceChannelErrorProbability p W n (E n) (D n))\n          Filter.atTop (nhds 0) ∧\n        Filter.Tendsto (fun n => ShannonCaseStudy.Theorem11.expectedSymbolErrorFraction p W n (E n) (D n))\n          Filter.atTop (nhds 0)",
+      "universes": [
+        "u",
+        "v",
+        "w"
+      ]
+    },
+    {
+      "documentation": "No deterministic family recovers fair source blocks with vanishing block\nerror across a channel whose output is always false. ",
+      "end_line": 29,
+      "kind": "theorem",
+      "line": 21,
+      "module": "SC06TransmissionExamples",
+      "name": "ShannonCaseStudy.Checks.Theorem11.fairBit_constant_no_vanishing_block_error",
+      "type": "∀ (E D : (n : ℕ) → (Fin n → Bool) → Fin n → Bool),\n  ¬Filter.Tendsto\n      (fun n =>\n        LeanInfoTheory.Shannon.sourceChannelErrorProbability (PMF.uniformOfFintype Bool)\n          (fun x => PMF.pure false) n (E n) (D n))\n      Filter.atTop (nhds 0)",
+      "universes": []
+    },
+    {
+      "documentation": "Complement coordinate zero when it exists and copy every other bit. ",
+      "end_line": 33,
+      "kind": "def",
+      "line": 32,
+      "module": "SC06TransmissionExamples",
+      "name": "ShannonCaseStudy.Checks.Theorem11.flipFirst",
+      "type": "(n : ℕ) → (Fin n → Bool) → Fin n → Bool",
+      "universes": []
+    },
+    {
+      "documentation": "The mismatched coordinates form a singleton for every positive length. ",
+      "end_line": 48,
+      "kind": "theorem",
+      "line": 36,
+      "module": "SC06TransmissionExamples",
+      "name": "ShannonCaseStudy.Checks.Theorem11.flipFirst_hammingDist",
+      "type": "∀ (n : ℕ), 0 < n → ∀ (s : Fin n → Bool), hammingDist s (ShannonCaseStudy.Checks.Theorem11.flipFirst n s) = 1",
+      "universes": []
+    },
+    {
+      "documentation": "On the binary identity channel exactly one of the source coordinates\nis decoded incorrectly at every positive length. ",
+      "end_line": 95,
+      "kind": "theorem",
+      "line": 52,
+      "module": "SC06TransmissionExamples",
+      "name": "ShannonCaseStudy.Checks.Theorem11.flipFirst_errors",
+      "type": "∀ (n : ℕ),\n  0 < n →\n    ShannonCaseStudy.Theorem11.expectedSymbolErrorFraction (PMF.uniformOfFintype Bool)\n          ShannonCaseStudy.Checks.binaryIdentityChannel n id (ShannonCaseStudy.Checks.Theorem11.flipFirst n) =\n        1 / ↑n ∧\n      LeanInfoTheory.Shannon.sourceChannelErrorProbability (PMF.uniformOfFintype Bool)\n          ShannonCaseStudy.Checks.binaryIdentityChannel n id (ShannonCaseStudy.Checks.Theorem11.flipFirst n) =\n        1",
+      "universes": []
+    },
+    {
+      "documentation": "The expected fraction tends to zero while the block error tends to one\nfor the same family. ",
+      "end_line": 108,
+      "kind": "theorem",
+      "line": 99,
+      "module": "SC06TransmissionExamples",
+      "name": "ShannonCaseStudy.Checks.Theorem11.flipFirst_limits",
+      "type": "Filter.Tendsto\n    (fun n =>\n      ShannonCaseStudy.Theorem11.expectedSymbolErrorFraction (PMF.uniformOfFintype Bool)\n        ShannonCaseStudy.Checks.binaryIdentityChannel n id (ShannonCaseStudy.Checks.Theorem11.flipFirst n))\n    Filter.atTop (nhds 0) ∧\n  Filter.Tendsto\n    (fun n =>\n      LeanInfoTheory.Shannon.sourceChannelErrorProbability (PMF.uniformOfFintype Bool)\n        ShannonCaseStudy.Checks.binaryIdentityChannel n id (ShannonCaseStudy.Checks.Theorem11.flipFirst n))\n    Filter.atTop (nhds 1)",
+      "universes": []
+    },
+    {
+      "documentation": "Sample the fair source bit first, then its reconstruction from the selected row. ",
+      "end_line": 18,
+      "kind": "def",
+      "line": 17,
+      "module": "SC07FairBitFidelity",
+      "name": "ShannonCaseStudy.FairBitFidelity.fairJoint",
+      "type": "(Bool → PMF Bool) → PMF (Bool × Bool)",
+      "universes": []
+    },
+    {
+      "documentation": "The probability that the reconstructed bit differs from the source bit. ",
+      "end_line": 22,
+      "kind": "def",
+      "line": 21,
+      "module": "SC07FairBitFidelity",
+      "name": "ShannonCaseStudy.FairBitFidelity.distortion",
+      "type": "(Bool → PMF Bool) → ℝ",
+      "universes": []
+    },
+    {
+      "documentation": "Mutual information in bits per source symbol under the fixed fair input. ",
+      "end_line": 26,
+      "kind": "def",
+      "line": 25,
+      "module": "SC07FairBitFidelity",
+      "name": "ShannonCaseStudy.FairBitFidelity.informationBits",
+      "type": "(Bool → PMF Bool) → ℝ",
+      "universes": []
+    },
+    {
+      "documentation": "At exact mismatch probability `d`, every reconstruction carries at least\n`1 - h₂(d)` bits per fair source symbol, including both deterministic endpoints. ",
+      "end_line": 43,
+      "kind": "theorem",
+      "line": 30,
+      "module": "SC07FairBitFidelity",
+      "name": "ShannonCaseStudy.FairBitFidelity.lowerBound",
+      "type": "∀ d ≤ 1,\n  ∀ (W : Bool → PMF Bool),\n    ShannonCaseStudy.FairBitFidelity.distortion W = ↑d →\n      1 - LeanInfoTheory.Shannon.natsToBits (Real.binEntropy ↑d) ≤\n        ShannonCaseStudy.FairBitFidelity.informationBits W",
+      "universes": []
+    },
+    {
+      "documentation": "The mismatch event consists of the two off-diagonal atoms of the joint law. ",
+      "end_line": 15,
+      "kind": "theorem",
+      "line": 11,
+      "module": "SC07ExactDistortion",
+      "name": "ShannonCaseStudy.FairBitFidelity.distortion_offDiagonal",
+      "type": "∀ (W : Bool → PMF Bool),\n  ShannonCaseStudy.FairBitFidelity.distortion W =\n    ((ShannonCaseStudy.FairBitFidelity.fairJoint W) (false, true)).toReal +\n      ((ShannonCaseStudy.FairBitFidelity.fairJoint W) (true, false)).toReal",
+      "universes": []
+    },
+    {
+      "documentation": "Among all binary reconstructions with exact distortion `d`, the binary\nsymmetric channel attains the least mutual information in bits per source symbol. ",
+      "end_line": 42,
+      "kind": "theorem",
+      "line": 19,
+      "module": "SC07ExactDistortion",
+      "name": "ShannonCaseStudy.FairBitFidelity.attainedMinimum",
+      "type": "∀ (d : NNReal) (hd : d ≤ 1),\n  have B := PMF.binarySymmetricChannel d hd;\n  have m := 1 - LeanInfoTheory.Shannon.natsToBits (Real.binEntropy ↑d);\n  ShannonCaseStudy.FairBitFidelity.distortion B = ↑d ∧\n    ShannonCaseStudy.FairBitFidelity.informationBits B = m ∧\n      IsLeast\n        {r |\n          ∃ W,\n            ShannonCaseStudy.FairBitFidelity.distortion W = ↑d ∧\n              ShannonCaseStudy.FairBitFidelity.informationBits W = r}\n        m",
+      "universes": []
+    },
+    {
+      "documentation": "Exact reproduction carries one bit under the fair input. ",
+      "end_line": 22,
+      "kind": "theorem",
+      "line": 17,
+      "module": "SC07FidelityChecks",
+      "name": "ShannonCaseStudy.Checks.FairBitFidelity.minimumAtZero",
+      "type": "have B := PMF.binarySymmetricChannel 0 zero_le_one;\nShannonCaseStudy.FairBitFidelity.distortion B = 0 ∧\n  ShannonCaseStudy.FairBitFidelity.informationBits B = 1 ∧\n    IsLeast\n      {r |\n        ∃ W,\n          ShannonCaseStudy.FairBitFidelity.distortion W = 0 ∧\n            ShannonCaseStudy.FairBitFidelity.informationBits W = r}\n      1",
+      "universes": []
+    },
+    {
+      "documentation": "At crossover one half the BSC attains the zero-bit minimum. ",
+      "end_line": 34,
+      "kind": "theorem",
+      "line": 25,
+      "module": "SC07FidelityChecks",
+      "name": "ShannonCaseStudy.Checks.FairBitFidelity.minimumAtHalf",
+      "type": "have B := PMF.binarySymmetricChannel (1 / 2) (NNReal.half_le_self 1);\nShannonCaseStudy.FairBitFidelity.distortion B = 1 / 2 ∧\n  ShannonCaseStudy.FairBitFidelity.informationBits B = 0 ∧\n    IsLeast\n      {r |\n        ∃ W,\n          ShannonCaseStudy.FairBitFidelity.distortion W = 1 / 2 ∧\n            ShannonCaseStudy.FairBitFidelity.informationBits W = r}\n      0",
+      "universes": []
+    },
+    {
+      "documentation": "At crossover one the bit is always wrong and still carries one bit. ",
+      "end_line": 42,
+      "kind": "theorem",
+      "line": 37,
+      "module": "SC07FidelityChecks",
+      "name": "ShannonCaseStudy.Checks.FairBitFidelity.minimumAtOne",
+      "type": "have B := PMF.binarySymmetricChannel 1 le_rfl;\nShannonCaseStudy.FairBitFidelity.distortion B = 1 ∧\n  ShannonCaseStudy.FairBitFidelity.informationBits B = 1 ∧\n    IsLeast\n      {r |\n        ∃ W,\n          ShannonCaseStudy.FairBitFidelity.distortion W = 1 ∧\n            ShannonCaseStudy.FairBitFidelity.informationBits W = r}\n      1",
+      "universes": []
+    },
+    {
+      "documentation": "Both source atoms have positive mass, so distortion one determines both rows. ",
+      "end_line": 59,
+      "kind": "theorem",
+      "line": 45,
+      "module": "SC07FidelityChecks",
+      "name": "ShannonCaseStudy.Checks.FairBitFidelity.complement_of_distortion_one",
+      "type": "∀ (W : Bool → PMF Bool), ShannonCaseStudy.FairBitFidelity.distortion W = 1 → ∀ (x : Bool), W x = PMF.pure !x",
+      "universes": []
+    },
+    {
+      "documentation": "The constant observation has zero information and misses precisely the true input. ",
+      "end_line": 70,
+      "kind": "theorem",
+      "line": 62,
+      "module": "SC07FidelityChecks",
+      "name": "ShannonCaseStudy.Checks.FairBitFidelity.constantFalse_distortion_information",
+      "type": "(ShannonCaseStudy.FairBitFidelity.distortion fun x => PMF.pure false) = 1 / 2 ∧\n  (ShannonCaseStudy.FairBitFidelity.informationBits fun x => PMF.pure false) = 0",
+      "universes": []
+    }
+  ]
+}

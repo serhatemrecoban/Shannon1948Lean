@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search the Lean declarations for selected results from Shannon’s 1948 paper, with compiler-checked types and links to their definitions.">
+<meta name="theme-color" content="#155799"><link rel="canonical" href="https://serhatemrecoban.github.io/Shannon1948Lean/api/SC03PrefixExamples.html">
+<title>SC03PrefixExamples · Shannon 1948 Lean API</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="api.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><p class="project-name"><a href="../index.html">A Mathematical Theory of Communication</a></p>
+<p class="project-tagline">Selected results from Shannon’s 1948 paper, formalized in Lean with LeanInfoTheory v0.3.0.</p>
+<nav class="nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../blueprint/index.html">Blueprint</a><a href="index.html" aria-current="page">Lean API</a><a href="../discussion.html">Discussion</a><a href="../reproduce.html">Reproduce &amp; cite</a><a class="repo-link" href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">GitHub</a><a class="paper-link" href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Paper</a><a href="https://serhatemrecoban.github.io/LeanInfoTheory/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">LeanInfoTheory</a></nav></div></header>
+<main class="wrap api-page" id="main"><div class="page-intro"><p class="eyebrow">Module reference</p><h1><code>SC03PrefixExamples</code></h1>
+<p class="lead">4 public declarations.</p><pre><code>import SC03PrefixExamples</code></pre>
+<p><a href="index.html">All modules &amp; search</a> · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC03PrefixExamples.lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Module source</a></p></div><nav class="api-module-contents" aria-label="Module declarations"><details><summary>Declarations in this module</summary><ul><li><a href="#ShannonCaseStudy.Checks.repeatedBitPrefixRates"><code>Checks.repeatedBitPrefixRates</code></a></li><li><a href="#ShannonCaseStudy.Checks.biasedOneBitBlock"><code>Checks.biasedOneBitBlock</code></a></li><li><a href="#ShannonCaseStudy.Checks.biasedOneBlockPrefixCosts"><code>Checks.biasedOneBlockPrefixCosts</code></a></li><li><a href="#ShannonCaseStudy.Checks.pureBlockPrefixCosts"><code>Checks.pureBlockPrefixCosts</code></a></li></ul></details></nav><article class="api-declaration" id="ShannonCaseStudy.Checks.repeatedBitPrefixRates"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC03PrefixExamples.lean#L47" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 47</a></p><h2><a href="#ShannonCaseStudy.Checks.repeatedBitPrefixRates"><code>ShannonCaseStudy.Checks.repeatedBitPrefixRates</code></a></h2><pre class="api-docstring">Repeating a fair bit creates two equiprobable constant words. Their rounded
+code and an optimal code each cost one binary digit per block of two symbols.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>(∀ (w : Fin 2 → Bool), w ∈ ShannonCaseStudy.Checks.repeatedBit.supportFinset ↔ ∃ b, (fun x =&gt; b) = w) ∧
+  (∀ (b : Bool), (ShannonCaseStudy.Checks.repeatedBit fun x =&gt; b).toReal = 1 / 2) ∧
+    ∃ c,
+      LeanInfoTheory.Shannon.IsBinaryPrefixCode c ∧
+        (∀ (w : ↥ShannonCaseStudy.Checks.repeatedBit.supportFinset), (c w).length = 1) ∧
+          LeanInfoTheory.Shannon.natsToBits
+                (LeanInfoTheory.Shannon.entropy ShannonCaseStudy.Checks.repeatedBit) =
+              1 ∧
+            LeanInfoTheory.Shannon.expectedCodewordLength ShannonCaseStudy.Checks.repeatedBit c = 1 ∧
+              LeanInfoTheory.Shannon.optimalPrefixLength ShannonCaseStudy.Checks.repeatedBit = 1 ∧
+                LeanInfoTheory.Shannon.natsToBits
+                        (LeanInfoTheory.Shannon.entropy ShannonCaseStudy.Checks.repeatedBit) /
+                      2 =
+                    1 / 2 ∧
+                  LeanInfoTheory.Shannon.expectedCodewordLength ShannonCaseStudy.Checks.repeatedBit c / 2 =
+                      1 / 2 ∧
+                    LeanInfoTheory.Shannon.optimalPrefixLength ShannonCaseStudy.Checks.repeatedBit / 2 = 1 / 2</code></pre></article>
+<article class="api-declaration" id="ShannonCaseStudy.Checks.biasedOneBitBlock"><p class="label">def · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC03PrefixExamples.lean#L84" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 84</a></p><h2><a href="#ShannonCaseStudy.Checks.biasedOneBitBlock"><code>ShannonCaseStudy.Checks.biasedOneBitBlock</code></a></h2><pre class="api-docstring">The released biased Boolean law, transported to one-coordinate source words.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>PMF (Fin 1 → Bool)</code></pre></article>
+<article class="api-declaration" id="ShannonCaseStudy.Checks.biasedOneBlockPrefixCosts"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC03PrefixExamples.lean#L154" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 154</a></p><h2><a href="#ShannonCaseStudy.Checks.biasedOneBlockPrefixCosts"><code>ShannonCaseStudy.Checks.biasedOneBlockPrefixCosts</code></a></h2><pre class="api-docstring">At blocklength one, the rounded binary lengths cost a quarter bit more than the minimum.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>(∀ (w : Fin 1 → Bool),
+    (ShannonCaseStudy.Checks.biasedOneBitBlock w).toReal = if w 0 = true then 3 / 4 else 1 / 4) ∧
+  (∀ (w : Fin 1 → Bool), w ∈ ShannonCaseStudy.Checks.biasedOneBitBlock.supportFinset) ∧
+    ∃ c,
+      LeanInfoTheory.Shannon.IsBinaryPrefixCode c ∧
+        (∀ (w : ↥ShannonCaseStudy.Checks.biasedOneBitBlock.supportFinset),
+            (c w).length = if ↑w 0 = true then 1 else 2) ∧
+          LeanInfoTheory.Shannon.expectedCodewordLength ShannonCaseStudy.Checks.biasedOneBitBlock c = 5 / 4 ∧
+            LeanInfoTheory.Shannon.optimalPrefixLength ShannonCaseStudy.Checks.biasedOneBitBlock = 1 ∧
+              LeanInfoTheory.Shannon.optimalPrefixLength ShannonCaseStudy.Checks.biasedOneBitBlock &lt;
+                LeanInfoTheory.Shannon.expectedCodewordLength ShannonCaseStudy.Checks.biasedOneBitBlock c</code></pre></article>
+<article class="api-declaration" id="ShannonCaseStudy.Checks.pureBlockPrefixCosts"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC03PrefixExamples.lean#L187" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 187</a></p><h2><a href="#ShannonCaseStudy.Checks.pureBlockPrefixCosts"><code>ShannonCaseStudy.Checks.pureBlockPrefixCosts</code></a></h2><pre class="api-docstring">For a point mass the rounded encoder sends the sole supported word to the
+empty list. With the block count known, the rounded and optimal costs are zero.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>∀ {A : Type u_1} [inst : Fintype A] (n : ℕ),
+  0 &lt; n →
+    ∀ (w : Fin n → A),
+      have P := PMF.pure w;
+      (∀ (v : Fin n → A), v ∈ P.supportFinset ↔ v = w) ∧
+        ∃ c,
+          LeanInfoTheory.Shannon.IsBinaryPrefixCode c ∧
+            (∀ (a : ↥P.supportFinset), c a = []) ∧
+              LeanInfoTheory.Shannon.natsToBits (LeanInfoTheory.Shannon.entropy P) = 0 ∧
+                LeanInfoTheory.Shannon.expectedCodewordLength P c = 0 ∧
+                  LeanInfoTheory.Shannon.optimalPrefixLength P = 0</code></pre></article>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><p>Shannon 1948 Lean API · LeanInfoTheory v0.3.0 · Lean 4.33.1</p><div class="footer-links"><a href="index.html">API index</a><a href="../reproduce.html">Reproduce &amp; cite</a><a href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Repository</a></div></div></footer>
+</body></html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search the Lean declarations for selected results from Shannon’s 1948 paper, with compiler-checked types and links to their definitions.">
+<meta name="theme-color" content="#155799"><link rel="canonical" href="https://serhatemrecoban.github.io/Shannon1948Lean/api/SC04CoverExamples.html">
+<title>SC04CoverExamples · Shannon 1948 Lean API</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="api.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><p class="project-name"><a href="../index.html">A Mathematical Theory of Communication</a></p>
+<p class="project-tagline">Selected results from Shannon’s 1948 paper, formalized in Lean with LeanInfoTheory v0.3.0.</p>
+<nav class="nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../blueprint/index.html">Blueprint</a><a href="index.html" aria-current="page">Lean API</a><a href="../discussion.html">Discussion</a><a href="../reproduce.html">Reproduce &amp; cite</a><a class="repo-link" href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">GitHub</a><a class="paper-link" href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Paper</a><a href="https://serhatemrecoban.github.io/LeanInfoTheory/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">LeanInfoTheory</a></nav></div></header>
+<main class="wrap api-page" id="main"><div class="page-intro"><p class="eyebrow">Module reference</p><h1><code>SC04CoverExamples</code></h1>
+<p class="lead">5 public declarations.</p><pre><code>import SC04CoverExamples</code></pre>
+<p><a href="index.html">All modules &amp; search</a> · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC04CoverExamples.lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Module source</a></p></div><nav class="api-module-contents" aria-label="Module declarations"><details><summary>Declarations in this module</summary><ul><li><a href="#ShannonCaseStudy.Checks.biasedWordOrder"><code>Checks.biasedWordOrder</code></a></li><li><a href="#ShannonCaseStudy.Checks.biasedCoverOvershoot"><code>Checks.biasedCoverOvershoot</code></a></li><li><a href="#ShannonCaseStudy.Checks.pureIidCoverCount"><code>Checks.pureIidCoverCount</code></a></li><li><a href="#ShannonCaseStudy.Checks.fairBitWordMass"><code>Checks.fairBitWordMass</code></a></li><li><a href="#ShannonCaseStudy.Checks.fairBitIidCoverCount"><code>Checks.fairBitIidCoverCount</code></a></li></ul></details></nav><article class="api-declaration" id="ShannonCaseStudy.Checks.biasedWordOrder"><p class="label">def · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC04CoverExamples.lean#L13" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 13</a></p><h2><a href="#ShannonCaseStudy.Checks.biasedWordOrder"><code>ShannonCaseStudy.Checks.biasedWordOrder</code></a></h2><pre class="api-docstring">Order the two one-bit words with the specified bit first.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>Bool → Fin (Fintype.card (Fin 1 → Bool)) ≃ (Fin 1 → Bool)</code></pre></article>
+<article class="api-declaration" id="ShannonCaseStudy.Checks.biasedCoverOvershoot"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC04CoverExamples.lean#L20" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 20</a></p><h2><a href="#ShannonCaseStudy.Checks.biasedCoverOvershoot"><code>ShannonCaseStudy.Checks.biasedCoverOvershoot</code></a></h2><pre class="api-docstring">At threshold two thirds the heavy-first order attains the minimum of one word.
+The light-first order crosses at two. Each assertion refers to the same block law.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>have P := ShannonCaseStudy.Checks.biasedOneBitBlock;
+have q :=
+  ⟨2 / 3,
+    ⟨Mathlib.Meta.NormNum.isNNRat_lt_true
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3))))
+            (Eq.refl (Nat.mul 2 1)) (Eq.refl 3)))
+        (Eq.refl true),
+      Mathlib.Meta.NormNum.isNNRat_lt_true
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3))))
+            (Eq.refl (Nat.mul 2 1)) (Eq.refl 3)))
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+        (Eq.refl true)⟩⟩;
+(∀ (first : Bool),
+    ShannonCaseStudy.coverMass P
+          (ShannonCaseStudy.prefixWords (ShannonCaseStudy.Checks.biasedWordOrder first) 0) =
+        0 ∧
+      (ShannonCaseStudy.coverMass P
+            (ShannonCaseStudy.prefixWords (ShannonCaseStudy.Checks.biasedWordOrder first) 1) =
+          if first = true then 3 / 4 else 1 / 4) ∧
+        ShannonCaseStudy.coverMass P
+            (ShannonCaseStudy.prefixWords (ShannonCaseStudy.Checks.biasedWordOrder first) 2) =
+          1) ∧
+  ShannonCaseStudy.firstCoverCount P (ShannonCaseStudy.Checks.biasedWordOrder true) q = 1 ∧
+    ShannonCaseStudy.firstCoverCount P (ShannonCaseStudy.Checks.biasedWordOrder false) q = 2 ∧
+      ShannonCaseStudy.minCoverCount P q = 1</code></pre></article>
+<article class="api-declaration" id="ShannonCaseStudy.Checks.pureIidCoverCount"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC04CoverExamples.lean#L80" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 80</a></p><h2><a href="#ShannonCaseStudy.Checks.pureIidCoverCount"><code>ShannonCaseStudy.Checks.pureIidCoverCount</code></a></h2><pre class="api-docstring">A deterministic iid law gives the constant word mass one at every blocklength.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>∀ {A : Type u_1} [inst : Fintype A] (a : A) (n : ℕ) (q : ↑(Set.Ioo 0 1)),
+  ShannonCaseStudy.minCoverCount ((PMF.pure a).iid n) q = 1</code></pre></article>
+<article class="api-declaration" id="ShannonCaseStudy.Checks.fairBitWordMass"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC04CoverExamples.lean#L91" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 91</a></p><h2><a href="#ShannonCaseStudy.Checks.fairBitWordMass"><code>ShannonCaseStudy.Checks.fairBitWordMass</code></a></h2><pre class="api-docstring">Each length-`n` word has one of the `2^n` equal shares of the fair-bit mass.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>∀ (n : ℕ) (w : Fin n → Bool), (((PMF.uniformOfFintype Bool).iid n) w).toReal = 1 / 2 ^ n</code></pre></article>
+<article class="api-declaration" id="ShannonCaseStudy.Checks.fairBitIidCoverCount"><p class="label">theorem · <a href="https://github.com/serhatemrecoban/Shannon1948Lean/blob/e04b9d00f8ff412351834c7e62178c1a269fce28/checks/SC04CoverExamples.lean#L97" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Source line 97</a></p><h2><a href="#ShannonCaseStudy.Checks.fairBitIidCoverCount"><code>ShannonCaseStudy.Checks.fairBitIidCoverCount</code></a></h2><pre class="api-docstring">The inclusive mass threshold rounds the required number of fair-bit words upward.</pre><pre class="api-type" tabindex="0" aria-label="Elaborated Lean type"><code>∀ (n : ℕ) (q : ↑(Set.Ioo 0 1)),
+  ShannonCaseStudy.minCoverCount ((PMF.uniformOfFintype Bool).iid n) q = ⌈↑q * 2 ^ n⌉₊</code></pre></article>
+</main>
+<footer class="site-footer"><div class="wrap footer-inner"><p>Shannon 1948 Lean API · LeanInfoTheory v0.3.0 · Lean 4.33.1</p><div class="footer-links"><a href="index.html">API index</a><a href="../reproduce.html">Reproduce &amp; cite</a><a href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Repository</a></div></div></footer>
+</body></html>
