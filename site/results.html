@@ -42,7 +42,7 @@
 <a class="source-link" href="api/SC02Equivocation.html#ShannonCaseStudy.equivocationIdentitiesBits">equivocationIdentitiesBits</a>
 </div></details></div></section>
 <section class="result-section" id="prefix"><header><p class="eyebrow">§9 · Theorem 9, second proof · p. 17</p><h2>Expected length of binary prefix codes</h2></header><div class="result-body">
-<p>Take a block of <var>n</var> &gt; 0 symbols from a finite alphabet, with any probability law <var>P</var>. One binary prefix code gives each word <var>w</var> of positive probability a codeword of length ⌈−log₂ P(<var>w</var>)⌉. Write <var>L</var> for its expected length in bits per block and <var>H</var> for the entropy of the whole block. Shannon’s finite-block estimate gives</p>
+<p>Take a block of <var>n</var> &gt; 0 symbols from a finite alphabet, with any probability law <var>P</var>. There exists a binary prefix code whose domain is the set of words with positive probability under <var>P</var>. Each such word <var>w</var> receives a codeword of length ⌈−log₂ P(<var>w</var>)⌉. Write <var>L</var> for the expected length of this code in bits per block and <var>H</var> for the entropy of the whole block. Shannon’s finite-block estimate gives</p>
 <div class="equation">H/n ≤ L/n &lt; H/n + 1/n.<small>All three quantities are in bits per source symbol.</small></div>
 <p>The formalization also proves that a code of minimum expected length exists and satisfies these bounds. For example, if a fair bit is repeated twice, the only possible blocks are 00 and 11. A single bit identifies the whole block, so the minimum is half a bit per source symbol.</p>
 <details><summary>Lean declarations</summary><div class="source-list">
