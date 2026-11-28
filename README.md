@@ -43,6 +43,6 @@ python3 -B tools/check_site.py
 
 ## Sources and citation
 
-The formalization follows the [combined corrected edition](https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf). The original publication appeared in the *Bell System Technical Journal*, volume 27, pp. 379–423 and 623–656. [July installment](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) · [October installment](https://doi.org/10.1002/j.1538-7305.1948.tb00917.x)
+Claude E. Shannon. “A Mathematical Theory of Communication.” *Bell System Technical Journal*, vol. 27 (1948). The formalization follows the combined corrected edition. The publisher records below give the original journal pagination and provide access through subscribing institutions. [July, no. 3, pp. 379–423](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x) · [October, no. 4, pp. 623–656](https://doi.org/10.1002/j.1538-7305.1948.tb00917.x)
 
 Cite Shannon for the paper and cite this repository with its commit for the software. [Software citation](CITATION.cff) · [Authorship and attribution](AUTHORS.md)

@@ -12,7 +12,6 @@ OUTPUT = ROOT / "site/blueprint"
 REPO = "https://github.com/serhatemrecoban/Shannon1948Lean"
 REV = "f982a8ec49526551bb9ae4bb69ca420ef724174d"
 PAGES = "https://serhatemrecoban.github.io/Shannon1948Lean"
-PAPER = "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"
 LIB = "https://serhatemrecoban.github.io/LeanInfoTheory/"
 LIB_SOURCE = ("https://github.com/serhatemrecoban/LeanInfoTheory/blob/"
               "d12af2d34d49ee493f55c8924cebff815b2953be/LeanInfoTheory/Shannon/")
@@ -49,7 +48,7 @@ def render_page(filename, title, lead, body, width="blueprint-wrap"):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
 <p class="project-name"><a href="../index.html">{NAME}</a></p><p class="project-tagline">{TAGLINE}</p>
-<nav class="nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="index.html" aria-current="{section_current}">Blueprint</a><a href="../api/index.html">Lean API</a><a href="../discussion.html">Discussion</a><a href="../reproduce.html">Reproduce &amp; cite</a>{external(REPO,"GitHub","repo-link")}{external(PAPER,"Paper","paper-link")}{external(LIB,"LeanInfoTheory")}</nav>
+<nav class="nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="index.html" aria-current="{section_current}">Blueprint</a><a href="../api/index.html">Lean API</a><a href="../discussion.html">Discussion</a><a href="../reproduce.html">Reproduce &amp; cite</a>{external(REPO,"GitHub","repo-link")}<a class="paper-link" href="../reproduce.html#paper">Paper</a>{external(LIB,"LeanInfoTheory")}</nav>
 </div></header>
 <main id="main" class="wrap {width}"><div class="page-intro"><h1>{title}</h1><p class="lead">{escape(lead)}</p></div>
 <nav class="subnav" aria-label="Blueprint navigation">{tab("index.html","Statements")}{tab("dep_graph_document.html","Dependency graph")}{tab("guide.html","How the ideas connect")}</nav>
@@ -111,16 +110,15 @@ def statements():
         for e in (entry for entry in ENTRIES if entry.group == group):
             related = dependency_list(e)
             deps = f"<details><summary>Prerequisites in this blueprint</summary>{related}</details>" if related else ""
-            passage = external(f"{PAPER}#page={e.paper_page}", e.passage) if e.paper_page else escape(e.passage)
             articles.append(f'''<article class="bp-entry" id="{e.key}" aria-labelledby="title-{e.key}">
-<header><p class="bp-kicker">{passage}</p>
+<header><p class="bp-kicker">{escape(e.passage)}</p>
 <h3 id="title-{e.key}">{escape(e.title)} <a class="bp-permalink" href="#{e.key}" aria-label="Permalink to {escape(e.title)}">¶</a></h3></header>
 <div class="bp-statement"><p>{escape(e.statement)}</p></div>
 <details class="bp-proof"><summary>Proof idea</summary><p>{escape(e.proof)}</p></details>
 <details><summary>Lean declarations and source</summary>{source_list(e)}</details>{deps}
 <p class="bp-graph-link"><a href="dep_graph_document.html#all-{e.key}">View in the dependency graph</a></p></article>''')
         sections.append(f'<section class="bp-section" id="section-{group}"><h2>{title}</h2>' + "\n".join(articles) + "</section>")
-    return ('''<p class="bp-conventions">Passage links open the combined corrected edition. The library measures entropy in nats using natural logarithms. Dividing by ln 2 converts nats to bits.</p>
+    return ('''<p class="bp-conventions">Section and page references follow the combined corrected edition of Shannon’s paper. The library measures entropy in nats using natural logarithms. Dividing by ln 2 converts nats to bits.</p>
 <div class="bp-layout">''' + contents() + '<div class="bp-document">' + "\n".join(sections) + "</div></div>")
 
 

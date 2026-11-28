@@ -27,21 +27,21 @@
 <a href="discussion.html">Discussion</a>
 <a href="reproduce.html">Reproduce &amp; cite</a>
 <a class="repo-link" href="https://github.com/serhatemrecoban/Shannon1948Lean" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">GitHub</a>
-<a class="paper-link" href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">Paper</a>
+<a class="paper-link" href="reproduce.html#paper">Paper</a>
 <a href="https://serhatemrecoban.github.io/LeanInfoTheory/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">LeanInfoTheory</a>
 </nav></div></header>
 <main id="main" class="wrap">
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Overview</a> / <span aria-current="page">Results</span></nav>
-<div class="page-intro"><h1>Results</h1><p class="lead">The formalization covers six topics. Each entry gives the finite-alphabet statement proved in Lean and links to the corresponding passage in the combined corrected edition.</p></div>
+<div class="page-intro"><h1>Results</h1><p class="lead">The formalization covers six topics. Each entry gives the finite-alphabet statement proved in Lean. Section and page references follow the combined corrected edition unless an original printing is specified.</p></div>
 <nav class="subnav" aria-label="Results sections"><a href="#equivocation">Equivocation</a> <a href="#prefix">Prefix coding</a> <a href="#typicality">Typical sequences</a> <a href="#capacity">Figure 12a</a> <a href="#transmission">Noisy transmission</a> <a href="#fidelity">Fidelity</a></nav>
-<section class="result-section" id="equivocation"><header><p class="eyebrow">§6 · <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=12" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">p. 12</a> · §§11–12 · <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=19" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">pp. 19–21</a></p><h2>Entropy and equivocation</h2></header><div class="result-body">
+<section class="result-section" id="equivocation"><header><p class="eyebrow">§6 · p. 12 · §§11–12 · pp. 19–21</p><h2>Entropy and equivocation</h2></header><div class="result-body">
 <p>Let <var>X</var> denote the sent symbol and <var>Y</var> the received symbol, each taking values in a finite alphabet. Shannon calls the uncertainty remaining about <var>X</var> after observing <var>Y</var> the <em>equivocation</em>. It is the conditional entropy H(X | Y). For one observation of the pair, the chain rule and mutual-information identity hold in bits.</p>
 <div class="equation">H(X,Y) = H(Y) + H(X | Y)<br>I(X;Y) = H(X) − H(X | Y)</div>
 <p>If the source sends a fair bit and the receiver always sees zero, observing the output leaves both source values equally likely. The equivocation is one bit and the mutual information is zero. The unused output value has probability zero and contributes nothing to the conditional entropy.</p>
 <details><summary>Lean declarations</summary><div class="source-list">
 <a class="source-link" href="api/SC02Equivocation.html#ShannonCaseStudy.equivocationIdentitiesBits">equivocationIdentitiesBits</a>
 </div></details></div></section>
-<section class="result-section" id="prefix"><header><p class="eyebrow">§9 · Theorem 9, second proof · <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=17" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">p. 17</a></p><h2>Expected length of binary prefix codes</h2></header><div class="result-body">
+<section class="result-section" id="prefix"><header><p class="eyebrow">§9 · Theorem 9, second proof · p. 17</p><h2>Expected length of binary prefix codes</h2></header><div class="result-body">
 <p>Take a block of <var>n</var> &gt; 0 symbols from a finite alphabet, with any probability law <var>P</var>. One binary prefix code gives each word <var>w</var> of positive probability a codeword of length ⌈−log₂ P(<var>w</var>)⌉. Write <var>L</var> for its expected length in bits per block and <var>H</var> for the entropy of the whole block. Shannon’s finite-block estimate gives</p>
 <div class="equation">H/n ≤ L/n &lt; H/n + 1/n.<small>All three quantities are in bits per source symbol.</small></div>
 <p>The formalization also proves that a code of minimum expected length exists and satisfies these bounds. For example, if a fair bit is repeated twice, the only possible blocks are 00 and 11. A single bit identifies the whole block, so the minimum is half a bit per source symbol.</p>
@@ -49,7 +49,7 @@
 <a class="source-link" href="api/SC03PrefixEstimate.html#ShannonCaseStudy.roundedPrefixLengthPerSymbol">roundedPrefixLengthPerSymbol</a>
 <a class="source-link" href="api/SC03PrefixEstimate.html#ShannonCaseStudy.optimalPrefixLengthPerSymbol">optimalPrefixLengthPerSymbol</a>
 </div></details></div></section>
-<section class="result-section" id="typicality"><header><p class="eyebrow">§7 · Theorems 3 and 4 · <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=13" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">pp. 13–14</a> · <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=30" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">Appendix 3, p. 30</a></p><h2>Typical sequences and minimum covering counts</h2></header><div class="result-body">
+<section class="result-section" id="typicality"><header><p class="eyebrow">§7 · Theorems 3 and 4 · pp. 13–14 · Appendix 3, p. 30</p><h2>Typical sequences and minimum covering counts</h2></header><div class="result-body">
 <p>Suppose successive symbols are independent and have the same distribution <var>p</var> on a finite alphabet. Fix any positive tolerance around the entropy H(p). As the block length grows, the probability tends to one that a word’s negative log probability per symbol lies within that tolerance.</p>
 <p>Now fix 0 &lt; <var>q</var> &lt; 1. Let <var>Mₙ(q)</var> be the smallest number of length-<var>n</var> words with total probability <em>at least</em> <var>q</var>. Its exponential growth rate equals the source entropy.</p>
 <div class="equation">lim<sub>n → ∞</sub> log Mₙ(q) / n = H(p).<small>The logarithm is natural and the limit is in nats per symbol.</small></div>
@@ -59,7 +59,7 @@
 <a class="source-link" href="api/SC04CoverCount.html#ShannonCaseStudy.firstCoverCount_eq_minCoverCount">firstCoverCount_eq_minCoverCount</a>
 <a class="source-link" href="api/SC04TypicalSequences.html#ShannonCaseStudy.tendsto_minCoverRate">tendsto_minCoverRate</a>
 </div></details></div></section>
-<section class="result-section" id="capacity"><header><p class="eyebrow">§16 · <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=26" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">Argument, p. 26</a> · <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=27" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">Figure 12a, p. 27</a></p><h2>One bit per use in Figure 12a</h2></header><div class="result-body">
+<section class="result-section" id="capacity"><header><p class="eyebrow">§16 · Argument, p. 26 · Figure 12a, p. 27</p><h2>One bit per use in Figure 12a</h2></header><div class="result-body">
 <p>Every input in the four-symbol channel gives two equally likely outputs. Hence the conditional output entropy is one bit for any input distribution. The output entropy is at most two bits, giving mutual information at most one bit.</p>
 <div class="equation">I(X;Y) = H(Y) − 1 ≤ 1.<small>Bits per channel use.</small></div>
 <p>Both the uniform input distribution and the equal mixture of the first and third symbols give uniform output. Each therefore attains the bound. See the <a href="index.html#channel">four transition rows</a>.</p>
@@ -69,7 +69,7 @@
 <a class="source-link" href="api/SC05Figure12aCapacity.html#ShannonCaseStudy.Figure12a.uniform_attains">uniform_attains</a>
 <a class="source-link" href="api/SC05Figure12aCapacity.html#ShannonCaseStudy.Figure12a.firstThird_attains">firstThird_attains</a>
 </div></details></div></section>
-<section class="result-section" id="transmission"><header><p class="eyebrow">§13 · Theorem 11 · <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=22" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">pp. 22–24</a></p><h2>Reliable transmission up to capacity</h2></header><div class="result-body">
+<section class="result-section" id="transmission"><header><p class="eyebrow">§13 · Theorem 11 · pp. 22–24</p><h2>Reliable transmission up to capacity</h2></header><div class="result-body">
 <p>Consider a finite iid source and a finite memoryless channel, with one channel use per source symbol. Let <var>H</var> be the entropy in nats per source symbol and <var>C</var> the capacity in nats per channel use.</p>
 <p>Whenever <var>H</var> ≤ <var>C</var>, there is a family of deterministic encoders and decoders for which the expected fraction of incorrect symbols tends to zero as the block length grows. The equality case has its own proof.</p>
 <p>When <var>H</var> &lt; <var>C</var>, one family also makes the probability of even a single error in the block tend to zero. Conversely, the block-error theorem from LeanInfoTheory v0.3.0 shows that every family achieving vanishing block error must satisfy <var>H</var> ≤ <var>C</var>. Shannon’s Theorem 11 also gives bounds on equivocation when <var>H</var> &gt; <var>C</var>. Those bounds lie outside this formalization.</p>
@@ -82,7 +82,7 @@
 <a class="source-link" href="api/SC06TransmissionExamples.html#ShannonCaseStudy.Checks.Theorem11.fairBit_constant_no_vanishing_block_error">fairBit_constant_no_vanishing_block_error</a>
 <a class="source-link" href="api/SC06TransmissionExamples.html#ShannonCaseStudy.Checks.Theorem11.flipFirst_errors">flipFirst_errors</a>
 </div></details></div></section>
-<section class="result-section" id="fidelity"><header><p class="eyebrow">Corrected §§27–28 · <a href="https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf#page=49" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-hint">pp. 49–50</a> · October §§26–27</p><h2>One fair bit at exact distortion</h2></header><div class="result-body">
+<section class="result-section" id="fidelity"><header><p class="eyebrow">Corrected §§27–28 · pp. 49–50 · October §§26–27</p><h2>One fair bit at exact distortion</h2></header><div class="result-body">
 <p>Shannon fixes the source law and the expected distortion, then minimizes mutual information over reconstruction rules. The formalization evaluates that minimum for a single fair bit <var>X</var> and a binary reconstruction <var>Y</var>. The distortion is the probability that the bits differ. For every 0 ≤ <var>d</var> ≤ 1,</p>
 <div class="equation">min<sub>Pr(Y ≠ X) = d</sub> I(X;Y) = 1 − h₂(d).<small>Here h₂ is the binary entropy in bits.</small></div>
 <p>The binary symmetric channel attains the minimum by flipping the input with probability <var>d</var> independently of its value. At <var>d</var> = ½, a constant reconstruction attains zero bits. At <var>d</var> = 1, every output is the complement of the input, so the receiver can recover the input exactly and the minimum is one bit.</p>

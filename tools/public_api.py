@@ -19,7 +19,6 @@ ASSETS = ROOT / "tools" / "public_api"
 API = ROOT / "site" / "api"
 REPO = "https://github.com/serhatemrecoban/Shannon1948Lean"
 SITE = "https://serhatemrecoban.github.io/Shannon1948Lean"
-PAPER = "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf"
 SOURCE = "f982a8ec49526551bb9ae4bb69ca420ef724174d"
 DEPENDENCY_FILES = ["lakefile.toml", "lake-manifest.json", "lean-toolchain"]
 
@@ -134,7 +133,7 @@ def external(label, url, css=""):
 def shell(title, filename, content):
     public_links = (
         external("GitHub", REPO, "repo-link")
-        + external("Paper", PAPER, "paper-link")
+        + '<a class="paper-link" href="../reproduce.html#paper">Paper</a>'
         + external("LeanInfoTheory", "https://serhatemrecoban.github.io/LeanInfoTheory/")
     )
     script = '<script src="api.js" defer></script>' if filename == "index.html" else ""
