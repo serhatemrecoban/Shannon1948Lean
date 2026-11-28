@@ -33,6 +33,7 @@ def render_page(filename, title, lead, body, width="blueprint-wrap"):
         return f'<a href="{file}"{current}>{label}</a>'
 
     canonical = PAGES + "/blueprint/" + ("" if filename == "index.html" else filename)
+    section_current = "page" if filename == "index.html" else "location"
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -48,7 +49,7 @@ def render_page(filename, title, lead, body, width="blueprint-wrap"):
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
 <p class="project-name"><a href="../index.html">{NAME}</a></p><p class="project-tagline">{TAGLINE}</p>
-<nav class="nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="index.html" aria-current="page">Blueprint</a><a href="../api/index.html">Lean API</a><a href="../discussion.html">Discussion</a><a href="../reproduce.html">Reproduce &amp; cite</a>{external(REPO,"GitHub","repo-link")}{external(PAPER,"Paper","paper-link")}{external(LIB,"LeanInfoTheory")}</nav>
+<nav class="nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="index.html" aria-current="{section_current}">Blueprint</a><a href="../api/index.html">Lean API</a><a href="../discussion.html">Discussion</a><a href="../reproduce.html">Reproduce &amp; cite</a>{external(REPO,"GitHub","repo-link")}{external(PAPER,"Paper","paper-link")}{external(LIB,"LeanInfoTheory")}</nav>
 </div></header>
 <main id="main" class="wrap {width}"><div class="page-intro"><h1>{title}</h1><p class="lead">{escape(lead)}</p></div>
 <nav class="subnav" aria-label="Blueprint navigation">{tab("index.html","Statements")}{tab("dep_graph_document.html","Dependency graph")}{tab("guide.html","How the ideas connect")}</nav>
@@ -98,7 +99,7 @@ def contents():
 def dependency_list(entry):
     rows = []
     for key in entry.dependencies:
-        kind = "Statement vocabulary" if (key, entry.key) in VOCABULARY else "Proof ingredient"
+        kind = "Definition used in this example" if (key, entry.key) in VOCABULARY else "Proof ingredient"
         rows.append(f'<li><span class="bp-edge-kind">{kind}</span>{statement_link(key)}</li>')
     return '<ul class="bp-dependencies">' + "".join(rows) + "</ul>" if rows else ""
 
@@ -110,15 +111,16 @@ def statements():
         for e in (entry for entry in ENTRIES if entry.group == group):
             related = dependency_list(e)
             deps = f"<details><summary>Prerequisites in this blueprint</summary>{related}</details>" if related else ""
+            passage = external(f"{PAPER}#page={e.paper_page}", e.passage) if e.paper_page else escape(e.passage)
             articles.append(f'''<article class="bp-entry" id="{e.key}" aria-labelledby="title-{e.key}">
-<header><p class="bp-kicker">{escape(e.passage)}<span class="bp-status">Formalized</span></p>
+<header><p class="bp-kicker">{passage}</p>
 <h3 id="title-{e.key}">{escape(e.title)} <a class="bp-permalink" href="#{e.key}" aria-label="Permalink to {escape(e.title)}">¶</a></h3></header>
 <div class="bp-statement"><p>{escape(e.statement)}</p></div>
 <details class="bp-proof"><summary>Proof idea</summary><p>{escape(e.proof)}</p></details>
 <details><summary>Lean declarations and source</summary>{source_list(e)}</details>{deps}
 <p class="bp-graph-link"><a href="dep_graph_document.html#all-{e.key}">View in the dependency graph</a></p></article>''')
         sections.append(f'<section class="bp-section" id="section-{group}"><h2>{title}</h2>' + "\n".join(articles) + "</section>")
-    return ('''<p class="bp-conventions"><strong>Conventions.</strong> Paper references use the corrected combined edition. Entropies in the library use natural logarithms. Statements in bits divide by ln 2. Theorems 3 and 4 here use finite iid symbols, and Theorem 11 uses a finite memoryless channel.</p>
+    return ('''<p class="bp-conventions">Passage links open the combined corrected edition. The library measures entropy in nats using natural logarithms. Dividing by ln 2 converts nats to bits.</p>
 <div class="bp-layout">''' + contents() + '<div class="bp-document">' + "\n".join(sections) + "</div></div>")
 
 
@@ -173,8 +175,8 @@ def graph():
     previews = "".join(f'''<template id="preview-{e.key}"><p class="label">{escape(GROUPS[e.group])}</p><h2>{e.title}</h2>
 <p>{escape(e.statement)}</p><p><a href="index.html#{e.key}">Read the proof idea and Lean declarations</a></p></template>''' for e in ENTRIES)
     edges = "".join(f'<details><summary>{e.title}</summary>{dependency_list(e)}</details>' for e in ENTRIES if e.dependencies)
-    return f'''<p>Arrows point from a prerequisite to a result. Select an entry to highlight the statements it uses and the ones that use it. The graph covers the mathematical connections between the selected entries. Each statement links to its full Lean implementation.</p>
-<div class="graph-legend"><span><i aria-hidden="true"></i>Proof ingredient</span><span><i class="legend-statement" aria-hidden="true"></i>Statement vocabulary</span></div>
+    return f'''<p>The arrows trace the mathematical arguments. A solid arrow connects a proof ingredient to the result it supports. A dashed arrow connects a definition to an example that uses it. Select a statement to read it and highlight its immediate connections.</p>
+<div class="graph-legend"><span><i aria-hidden="true"></i>Proof ingredient</span><span><i class="legend-statement" aria-hidden="true"></i>Definition used in an example</span></div>
 <div class="graph-controls" hidden><label>View<select id="graph-view"><option value="all">Whole development</option>{options}</select></label>
 <label>Locate an entry<select id="graph-entry"><option value="">Choose a statement…</option>{entries}</select></label>
 <div class="graph-zoom" role="group" aria-label="Graph zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-fit">Fit width</button><button id="zoom-readable">Readable size</button><button id="graph-reset">Reset</button><output id="zoom-label" aria-label="Zoom level"></output></div></div>
@@ -186,7 +188,7 @@ def graph():
 def generate(check=False):
     guide = Path(__file__).with_name("guide.html").read_text(encoding="utf-8")
     pages = {
-        "index.html": ("Mathematical blueprint", "Read the selected statements from Shannon’s paper, their hypotheses and proof ideas, alongside the exact Lean declarations.", statements(), "blueprint-wrap"),
+        "index.html": ("Mathematical blueprint", "These statements give the assumptions and proof ideas for the selected results, their finite-alphabet specializations, and the worked examples. Each links to its Lean declarations.", statements(), "blueprint-wrap"),
         "dep_graph_document.html": ("Dependency graph", "Trace the finite probability, coding and fidelity arguments through their prerequisites.", graph(), "graph-wrap"),
         "guide.html": ("How the ideas connect", "Follow the formalization from information in a single observation to long blocks, noisy channels and fixed distortion.", guide, ""),
     }

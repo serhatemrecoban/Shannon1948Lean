@@ -12,6 +12,7 @@ html {scroll-behavior:smooth;scroll-padding-top:1.5rem}
 body {margin:0;background:var(--paper);color:var(--muted);font:17.6px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a {color:var(--teal);text-decoration:none;text-underline-offset:3px}
 a:hover {text-decoration:underline}
+main p a,main dd a {text-decoration:underline;text-decoration-thickness:from-font}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible {outline:3px solid var(--gold);outline-offset:4px}
 ::selection {background:#d9eafa}
 img {max-width:100%;height:auto}
@@ -32,7 +33,7 @@ main.wrap {padding-top:2rem}
 .nav {display:flex;justify-content:center;gap:.75rem;flex-wrap:wrap}
 .nav a {display:inline-block;padding:.65rem 1rem;border:1px solid #ffffff55;border-radius:.3rem;background:#0000001a;color:white;font-size:1rem;line-height:1.5}
 .nav a:hover {background:#00000033;text-decoration:none;border-color:#ffffffa6}
-.nav a[aria-current=page] {background:#00000033;border-color:white;text-decoration:underline;text-underline-offset:5px}
+.nav a[aria-current] {background:#00000033;border-color:white;text-decoration:underline;text-underline-offset:5px}
 .site-header a:focus-visible {outline-color:#fff3b8}
 
 h1,h2,h3 {font-family:var(--sans);font-weight:400;line-height:1.4;letter-spacing:0;color:var(--green)}

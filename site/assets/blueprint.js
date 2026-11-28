@@ -39,7 +39,8 @@
   function fit() { zoom(Math.min(1, (canvas.clientWidth - 24) / svg().viewBox.baseVal.width), false); }
   function readable() {
     zoom(Math.max(.85, Math.min(1, (canvas.clientWidth - 24) / svg().viewBox.baseVal.width)), false);
-    canvas.scrollLeft = (svg().viewBox.baseVal.width * scale - canvas.clientWidth) / 2;
+    // Each topic starts with its heading and first prerequisite at the left edge.
+    canvas.scrollLeft = 0;
   }
   function highlight(id) {
     const neighbors = new Set([id]);
@@ -84,15 +85,28 @@
     event.preventDefault();
     select(node.dataset.entry);
   }));
-  viewSelect.addEventListener('change', () => { selected = ''; entrySelect.value = ''; preview.innerHTML = initialPreview; changeView(viewSelect.value); history.replaceState(null, '', location.pathname); });
-  entrySelect.addEventListener('change', () => { if (entrySelect.value) select(entrySelect.value, true); });
+  function clearSelection() {
+    selected = '';
+    entrySelect.value = '';
+    preview.innerHTML = initialPreview;
+    highlight('');
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  viewSelect.addEventListener('change', () => {
+    clearSelection();
+    changeView(viewSelect.value);
+  });
+  entrySelect.addEventListener('change', () => {
+    if (entrySelect.value) select(entrySelect.value, true);
+    else clearSelection();
+  });
   zoomIn.addEventListener('click', () => zoom(scale * 1.25));
   zoomOut.addEventListener('click', () => zoom(scale / 1.25));
   document.getElementById('zoom-fit').addEventListener('click', fit);
   document.getElementById('zoom-readable').addEventListener('click', readable);
   document.getElementById('graph-reset').addEventListener('click', () => {
-    selected = ''; entrySelect.value = ''; preview.innerHTML = initialPreview;
-    changeView('all'); history.replaceState(null, '', location.pathname);
+    clearSelection();
+    changeView('all');
   });
   canvas.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a')) return;

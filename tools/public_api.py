@@ -23,6 +23,24 @@ PAPER = "https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/e
 SOURCE = "e04b9d00f8ff412351834c7e62178c1a269fce28"
 DEPENDENCY_FILES = ["lakefile.toml", "lake-manifest.json", "lean-toolchain"]
 
+# Each heading connects a group of Lean modules to its mathematical statement.
+MODULE_GROUPS = [
+    ("Package and introductory examples", None,
+     ["ShannonCaseStudy", "SC01PrefixConsumer", "SC01ChannelConsumer"]),
+    ("Entropy and equivocation", "equivocation",
+     ["SC02Equivocation", "SC02EquivocationExample"]),
+    ("Binary prefix coding · Theorem 9, second proof", "prefix",
+     ["SC03PrefixEstimate", "SC03PrefixExamples"]),
+    ("Typical sequences and covering counts · Theorems 3 and 4", "typicality",
+     ["SC04CoverCount", "SC04TypicalSequences", "SC04CoverExamples"]),
+    ("Channel capacity · Figure 12a", "capacity",
+     ["SC05Figure12aChannel", "SC05Figure12aCapacity", "SC05Figure12aChecks"]),
+    ("Reliable transmission over a noisy channel · Theorem 11", "transmission",
+     ["SC06SourceTransmission", "SC06TransmissionExamples"]),
+    ("Fair-bit fidelity at fixed distortion", "fidelity",
+     ["SC07FairBitFidelity", "SC07ExactDistortion", "SC07FidelityChecks"]),
+]
+
 
 def read(path):
     return path.read_text(encoding="utf-8")
@@ -119,16 +137,20 @@ def shell(title, filename, content):
         + external("LeanInfoTheory", "https://serhatemrecoban.github.io/LeanInfoTheory/")
     )
     script = '<script src="api.js" defer></script>' if filename == "index.html" else ""
+    current = "page" if filename == "index.html" else "location"
+    description = ("Search definitions and theorems in the Lean formalization of selected "
+                   "results from Shannon’s 1948 paper." if filename == "index.html" else
+                   f"Imports, public declarations and Lean source for the {title} module.")
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Search the Lean declarations for selected results from Shannon’s 1948 paper, with compiler-checked types and links to their definitions.">
+<meta name="description" content="{html.escape(description, quote=True)}">
 <meta name="theme-color" content="#155799"><link rel="canonical" href="{SITE}/api/{filename}">
 <title>{html.escape(title)} · Shannon 1948 Lean API</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css"><link rel="stylesheet" href="api.css">{script}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner"><p class="project-name"><a href="../index.html">A Mathematical Theory of Communication</a></p>
 <p class="project-tagline">Selected results from Shannon’s 1948 paper, formalized in Lean with LeanInfoTheory v0.3.0.</p>
-<nav class="nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../blueprint/index.html">Blueprint</a><a href="index.html" aria-current="page">Lean API</a><a href="../discussion.html">Discussion</a><a href="../reproduce.html">Reproduce &amp; cite</a>{public_links}</nav></div></header>
+<nav class="nav" aria-label="Main navigation"><a href="../index.html">Overview</a><a href="../blueprint/index.html">Blueprint</a><a href="index.html" aria-current="{current}">Lean API</a><a href="../discussion.html">Discussion</a><a href="../reproduce.html">Reproduce &amp; cite</a>{public_links}</nav></div></header>
 <main class="wrap api-page" id="main">{content}</main>
 <footer class="site-footer"><div class="wrap footer-inner"><p>Shannon 1948 Lean API · LeanInfoTheory v0.3.0 · Lean 4.33.1</p><div class="footer-links"><a href="index.html">API index</a><a href="../reproduce.html">Reproduce &amp; cite</a>{external("Repository", REPO)}</div></div></footer>
 </body></html>
@@ -140,28 +162,32 @@ def short_name(name):
 
 
 def render_index(data, counts):
+    topics = {module: title for title, _, modules in MODULE_GROUPS for module in modules}
+    require(set(topics) == set(counts), "Each public module needs a topic in the API index")
     rows = []
     for row in data["declarations"]:
         terms = " ".join(row[key] for key in ["name", "module", "kind", "type", "documentation"])
+        terms += " " + topics[row["module"]]
         entry_url = f'{row["module"]}.html#{row["name"]}'
         rows.append(f'<li data-api-entry data-search="{html.escape(terms, quote=True)}">'
                     f'<a href="{entry_url}"><code>{short_name(row["name"])}</code></a> '
                     f'<span class="small">{row["kind"]}</span><div class="small">{row["module"]}</div></li>')
-    module_links = "".join(
-        f'<li><a href="{name}.html"><code>{name}</code></a> '
-        f'<span class="small">{plural(count, "declaration")}</span></li>'
-        for name, count in counts.items()
-    )
+    groups = []
+    for title, _, modules in MODULE_GROUPS:
+        links = "".join(f'<li><a href="{name}.html"><code>{name}</code></a> '
+                        f'<span class="small">{plural(counts[name], "declaration")}</span></li>'
+                        for name in modules)
+        groups.append(f'<h3>{title}</h3><ul class="api-module-list">{links}</ul>')
     total = len(rows)
     return shell("Search", "index.html", f'''
 <div class="page-intro"><h1>Lean API documentation</h1>
-<p class="lead">{total} public declarations in {len(counts)} modules, with their elaborated types, source documentation and links to the proofs and definitions.</p></div>
+<p class="lead">Search the project’s {total} definitions and theorems, or <a href="#modules">browse the modules by topic</a>. Each declaration links to its Lean source. The <a href="../results.html">results guide</a> explains the corresponding mathematics.</p></div>
 <section class="api-search" aria-labelledby="search-heading"><h2 id="search-heading">Search declarations</h2>
-<label for="api-query">Name, mathematical term, module or type</label>
-<input id="api-query" type="search" autocomplete="off" placeholder="Try entropy, exact distortion, capacity or IsLeast" aria-controls="api-results">
-<p id="api-count" role="status" aria-live="polite">{total} declarations. Enable JavaScript to filter this list.</p>
+<div id="api-search-controls" hidden><label for="api-query">Search by name, topic or Lean type</label>
+<input id="api-query" type="search" autocomplete="off" placeholder="Try noisy channel, distortion or IsLeast" aria-controls="api-results"></div>
+<p id="api-count" role="status">{total} declarations.</p>
 <ul id="api-results" class="api-search-results" tabindex="0" aria-label="Matching declarations">{"".join(rows)}</ul></section>
-<section aria-labelledby="modules"><h2 id="modules">Modules</h2><ul class="api-module-list">{module_links}</ul></section>
+<section aria-labelledby="modules"><h2 id="modules">Modules by topic</h2>{"".join(groups)}</section>
 <p class="small">{external("Source revision " + SOURCE[:8], REPO + "/tree/" + SOURCE)} · <a href="api-data.json">Download the API data</a></p>
 ''')
 
@@ -173,9 +199,11 @@ def plural(number, label):
 def render_module(module, path, rows):
     source_link = f"{REPO}/blob/{SOURCE}/{path}"
     filename = module + ".html"
+    topic, anchor, _ = next(group for group in MODULE_GROUPS if module in group[2])
+    topic_link = (f' · <a href="../results.html#{anchor}">{topic}</a>' if anchor else "")
     content = f'''<div class="page-intro"><p class="eyebrow">Module reference</p><h1><code>{module}</code></h1>
 <p class="lead">{plural(len(rows), "public declaration")}.</p><pre><code>import {module}</code></pre>
-<p><a href="index.html">All modules &amp; search</a> · {external("Module source", source_link)}</p></div>'''
+<p><a href="index.html">API index</a> · {external("Module source", source_link)}{topic_link}</p></div>'''
     if not rows:
         return shell(module, filename, content + "<p>The package root imports the LeanInfoTheory units module.</p>")
     anchors = "".join(f'<li><a href="#{r["name"]}"><code>{short_name(r["name"])}</code></a></li>' for r in rows)
